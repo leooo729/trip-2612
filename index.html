@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2a44">
+<meta name="trip-app" content="1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="歐洲行程">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>歐洲聖誕跨年 12/21–1/4</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fff; --ink:#1f2433; --muted:#545967; --line:#e6e1d8;
+    --vie:#b0413e; --bud:#2f6f5e; --prg:#3d5a99; --gold:#c9a14a; --warn:#c0562b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14161c; --card:#1d2029; --ink:#ece9e2; --muted:#b4b8c3; --line:#2c303b; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  header{background:#1f2a44;color:#f4efe4;padding:22px max(18px,calc((100% - 736px)/2)) 16px;padding-top:max(22px,env(safe-area-inset-top))}
+  header h1{margin:0;font-size:22px;letter-spacing:.5px}
+  header .sub{opacity:.75;font-size:13px;margin-top:4px}
+  #status{margin-top:10px;font-size:14px;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;padding:10px max(12px,calc((100% - 736px)/2));scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:9px 15px;font-size:15px;cursor:pointer;min-height:44px}
+  nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  nav button.today{border-color:var(--gold);color:var(--gold);font-weight:600}
+  main{max-width:760px;margin:0 auto;padding:14px 12px 60px}
+  section{display:none} section.on{display:block}
+  h2{font-size:18px;margin:18px 4px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+  .kv > b{color:var(--muted);font-weight:500;white-space:nowrap}
+  .kv > span{min-width:0;overflow-wrap:anywhere}
+  .card{overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:middle;white-space:nowrap}
+  .vie{background:var(--vie)} .bud{background:var(--bud)} .prg{background:var(--prg)}
+  .day{border-left:5px solid var(--c,#999);scroll-margin-top:72px}
+  .day.is-today{box-shadow:0 0 0 2px var(--gold)}
+  .day h3 .date{font-variant-numeric:tabular-nums}
+  .day .theme{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+  ol.tl{list-style:none;margin:0;padding:0}
+  ol.tl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+  ol.tl li:first-child{border-top:0}
+  .t{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;padding-top:1px}
+  .what b{display:block}
+  .what small{color:var(--muted);display:block;font-size:13px}
+  .maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .maps a,.btn{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--bg);color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit}
+  .btn:active{background:var(--line)}
+  .maps a:active{background:var(--line)}
+  ol.tl li.leg{padding:0;border-top:0;font-size:13px}
+  ol.tl li.leg + li{border-top:0}
+  ol.tl li.leg a{color:var(--muted);text-decoration:none;border-left:2px dotted var(--line);padding:0 0 0 10px;min-height:44px;display:flex;align-items:center}
+  ol.tl li.leg a:active{color:var(--ink)}
+  .note{background:rgba(201,161,74,.12);border:1px solid rgba(201,161,74,.4);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:8px}
+  .warn{background:rgba(192,86,43,.1);border-color:rgba(192,86,43,.4)}
+  .ticket{display:flex;gap:12px;align-items:stretch}
+  .ticket .side{flex:0 0 6px;border-radius:4px;background:var(--c)}
+  .ticket .big{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:14px;user-select:all}
+  a{color:var(--prg)}
+  @media (prefers-color-scheme: dark){ a{color:#8fa8e0} }
+  ul.chk{list-style:none;padding:0;margin:0}
+  ul.chk li{padding:6px 0;border-top:1px dashed var(--line);font-size:14px;display:flex;gap:8px}
+  ul.chk li:first-child{border-top:0}
+  ul.chk input{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+  ul.chk li.done span{text-decoration:line-through;color:var(--muted)}
+  .rules li{font-size:14px;margin:4px 0}
+  .compare{width:100%;border-collapse:collapse;font-size:13px}
+  .compare th,.compare td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+  .compare th{color:var(--muted);font-weight:500}
+  .compare tr.link{cursor:pointer}
+  .compare tr.link:active{background:var(--line)}
+  .datebar{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}
+  .datebar::-webkit-scrollbar{display:none}
+  .datebar a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;min-width:56px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.2}
+  .datebar a small{color:var(--muted);font-size:12px}
+  .datebar a.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  #toast.on{opacity:1}
+  #status .nowrow{display:grid;grid-template-columns:52px 1fr;gap:8px;margin-top:8px;font-size:15px}
+  #status .nowrow .lbl{opacity:.7;font-size:13px;padding-top:2px}
+  #status .nowrow small{display:block;opacity:.8;font-size:13px}
+  #status .maps a{background:rgba(255,255,255,.12);color:#f4efe4;border-color:rgba(255,255,255,.25)}
+  #status .off{background:rgba(192,86,43,.35);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:13px}
+  a.btn{color:var(--ink)}
+  #lock form{display:flex;gap:8px;flex-wrap:wrap}
+  #lock input{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+  #lock-err{color:var(--warn);font-size:14px;margin-top:6px}
+  .secret-val{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .wx{font-size:13px;color:var(--muted);margin:-6px 0 8px} .wx:empty{display:none} .wx.stale{opacity:.6}
+  .alerts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .alerts span{font-size:13px;line-height:1.35;background:rgba(192,86,43,.1);border:1px solid rgba(192,86,43,.4);border-radius:8px;padding:4px 8px}
+  #status .wx{color:inherit;opacity:.85;margin:2px 0 0}
+  #status .alerts{margin:6px 0 0} #status .alerts span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{min-height:44px;min-width:64px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font-size:15px;font-family:inherit;cursor:pointer}
+  .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  #fx-amt{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:24px;background:var(--bg);color:var(--ink);margin:10px 0;font-variant-numeric:tabular-nums}
+  #fx-out .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  #fx-out .others{color:var(--muted);font-size:14px}
+  .phr td{vertical-align:middle}
+  .phr td b{font-size:15px} .phr td small{display:block;color:var(--muted);font-size:12px}
+  .phr .say{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:16px;cursor:pointer}
+  .pack-g{font-size:13px;color:var(--muted);margin:12px 0 2px;font-weight:600} .pack-g:first-child{margin-top:0}
+  .compare td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎄 歐洲聖誕跨年</h1>
+  <div class="sub">維也納 → 布達佩斯 → 布拉格｜12/21 – 1/4</div>
+  <div id="status"></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="toast"></div>
+
+<script>
+// 加密的訂位代號：publish.sh 會用 tools/seal.mjs 換成密文，原始資料在本機 secrets.json
+const SEALED = {"v":1,"iter":600000,"salt":"aPa4CnaZpWVR8zgSIKGCmA==","iv":"ZYImWAUCdM3YjA0+","ct":"B17FN3IU7fBdq2tcC87Z6VvhCH60H0XrWWfpNNIqNWpST6L7DakH6Jg2DiE1Mn16jALZR6I3ONdyiOkF8tlYjRB7/daUc5tmDP9CaDbf8ugT/UEa6OFX/IfMObcNlAsTRcDGUFZHpTo="};
+// 匯率（1 單位外幣＝多少台幣）：publish.sh 用 tools/rates.mjs 在發佈時寫入
+const RATES = {"EUR":35.348965,"HUF":0.09667355218563656,"CZK":1.4429918853312418,"at":"Sat, 19 Dec 2026 00:02:31 +0000"};
+
+const TRIP = {
+  flights: [
+    {label:"去程", from:"桃園 T1", to:"維也納 VIE", dep:"12/21 23:35", arr:"12/22 06:50"},
+    {label:"回程", from:"布拉格 PRG（哈維爾）", to:"桃園", dep:"1/3 10:30", arr:"1/4 05:25"},
+  ],
+  cities: [
+    {
+      id:"vie", name:"維也納", flag:"🇦🇹", range:"12/22 – 12/26",
+      hotel:{name:"Habyt Vienna", addr:"Bruno-Marek-Allee 26, 1020 Wien, Austria"},
+      food:[
+        ["Zum Weissen Rauchfangkehrer","老城傳統菜","Zum Weissen Rauchfangkehrer, Wien"],
+        ["Meissl & Schadn","炸豬排 €30.90","Meissl & Schadn, Wien"],
+        ["Figlmüller","炸豬排","Figlmüller Wollzeile, Wien"],
+        ["RIBS OF VIENNA","豬肋排","Ribs of Vienna, Wien"],
+        ["Plachutta","水煮牛肉","Plachutta Wollzeile, Wien"],
+        ["Griechenbeisl","百年地窖餐廳","Griechenbeisl, Wien"],
+      ],
+      lang:"de-AT", phrases:[["你好", "Grüß Gott", "grüs got"], ["謝謝", "Danke", "dang-ke"], ["請／不客氣", "Bitte", "bi-te"], ["不好意思", "Entschuldigung", "ent-shul-di-gung"], ["買單", "Zahlen, bitte", "tsa-len bi-te"], ["可以刷卡嗎？", "Kann ich mit Karte zahlen?", "kan ich mit kar-te tsa-len"], ["廁所在哪？", "Wo ist die Toilette?", "vo ist di toa-le-te"], ["是／不是", "Ja / Nein", "ya / nain"], ["乾杯", "Prost", "prost"], ["聖誕快樂", "Frohe Weihnachten", "fro-e vai-nach-ten"]],
+      transport:{
+        app:"WienMobil（官方）",
+        ticket:"7 日票數位版 €25.20 / 人，12/22 開始。各自手機買、填護照英文名",
+        how:"選好開始日自動生效，<b>直接上車</b>，不用掃、不用開通。查票時開 App＋護照。沒票罰 €135",
+        scope:"U-Bahn、電車、公車、夜間公車、市區 S-Bahn；<b>機場段不含</b>（要補 €2.30）",
+        lines:[
+          ["U1","Stephansplatz／Hauptbahnhof"],
+          ["U4","熊布朗宮 Schönbrunn"],
+          ["電車 D","美景宮 Belvedere"],
+          ["1 / 2 / D / 71","Ring 環城繞老城"],
+        ],
+        extra:"機場 → 飯店：訂房附機場接送（Booking）。<br>買票路徑：Products → 7/31 Days Digital VIENNA → 選 <b>7 Days</b>（不要 31 天 €65.20、不要 City Card）。出發前確認 My tickets 顯示 7 Days VIENNA。",
+      },
+      days:[
+        {d:"2026-12-22", w:"二", title:"抵達日：老城精品＋市集點燈", alerts:["🍽️ 晚餐 Figlmüller 建議訂位"], items:[
+          ["06:50","抵達維也納","機場接送 → Habyt 放行李、小睡梳洗"],
+          ["11:30","Café Demel 早午餐","皇室甜點與熱飲"],
+          ["13:00–16:00","史蒂芬大教堂＋精品黃金區","Graben、Kohlmarkt、Goldenes Quartier"],
+          ["16:00–18:30","天黑點燈連發","Am Hof 市集 → Freyung 老維也納市集 → 市政廳廣場聖誕市集"],
+          ["19:30","晚餐","Figlmüller 炸豬排／Bitzinger 香腸攤（建議訂位）"],
+        ]},
+        {d:"2026-12-23", w:"三", title:"宮殿藝術＋最後檔期市集＋歌劇院夜景", alerts:["⏰ 10:30 美景宮已訂，準時到", "🎄 卡爾教堂市集今天最後一天"], items:[
+          ["10:30","美景宮 Upper Belvedere ✅","克林姆《吻》，已訂 10:30 場次"],
+          ["12:30","卡爾教堂聖誕市集","步行 15 分，今天最後一天"],
+          ["14:00–16:30","Spittelberg 市集＋設計小店","第 7 區 Neubaugasse／Lindengasse"],
+          ["16:30–18:00","瑪麗亞特蕾莎廣場 → 國家歌劇院夜景","對街巨型紅色蝴蝶結"],
+          ["19:00","Café Sacher 晚餐","沙河蛋糕（需官網訂位）"],
+        ]},
+        {d:"2026-12-24", w:"四", title:"平安夜：咖啡館＋熊布朗宮＋大餐", alerts:["⏰ 熊布朗宮 13:45 後入場失效", "🛍️ 商店 13:00 起關門，伴手禮中午前買", "🍽️ 18:00 後餐廳幾乎全滿"], items:[
+          ["10:30","霍夫堡外觀＋Café Central 早餐","Café Central／Landtmann 尚未訂位；商店 13:00–14:00 關門，伴手禮中午前買齊"],
+          ["13:30","熊布朗宮 Grand Tour ✅","U4 直達；入場 13:30–13:45，遲到票失效；市集營業到約 16:00"],
+          ["16:30","平安夜晚餐：Salm Bräu 啤酒館","暫定、未訂位。16:30 入座可用到 18:30；主菜 €10.90–22.50，雙人豬肋排 €49.90，官網訂位不用預付"],
+        ], note:"⚠️ 12/24 18:00 後各家幾乎全滿（Franny's、Wiener Wirtschaft、LENZ、Bouvier、Kornat、Krah Krah 已查已滿）。正式一點的備案：The Guesthouse 聖誕菜單 €175.20/人，電話 +43 1 512 13 20。"},
+        {d:"2026-12-25", w:"五", title:"聖誕節慢活：百水公寓＋市集二刷", alerts:["🛍️ 聖誕節：多數商店公休", "🍽️ Krah Krah 還沒訂位", "🧺 Habyt 有洗衣房：晚上整理行李時可以洗一輪"], items:[
+          ["10:30","百水公寓＋百水藝術村","離住宿很近，散步過去"],
+          ["12:30","聖誕節午餐","市集小吃或咖啡館輕食即可"],
+          ["15:00–18:30","市集二刷＋咖啡館","史蒂芬廣場、市政廳、熊布朗宮、美景宮市集都有開"],
+          ["19:00","聖誕節晚餐：Krah Krah 啤酒小館","暫定、未訂位。17:45–21:30 每 15 分可訂，平價至中等，不用預付"],
+          ["晚上","回住宿整理行李","隔天 11:40 火車"],
+        ], note:"備案：Hotel Stefanie 正式自助 €99/人含鋼琴演奏，線上訂不到，電話 +43 1 211 50 423。空位是 12/11 查的，決定後盡快訂。"},
+        {d:"2026-12-26", w:"六", title:"移動日 → 布達佩斯", alerts:["🚆 11:40 發車，提早 30 分到月台"], items:[
+          ["上午","退房 → Wien Hbf","U1 到 Hauptbahnhof，提早 30 分到月台"],
+          ["11:40 → 14:35","🚆 ÖBB RJX 61","Wagen 22 · Fenster 31 / 32"],
+        ], move:true},
+      ],
+    },
+    {
+      id:"bud", name:"布達佩斯", flag:"🇭🇺", range:"12/26 – 12/29",
+      hotel:{name:"Marone Suites Budapest", addr:"Horváth Mihály tér 15, 1082 Budapest, Hungary"},
+      food:[
+        ["Paprika Vendéglő","蘋果鵝肝、鵝腿、牛肉湯，排一晚晚餐","Paprika Vendéglő, Budapest"],
+        ["Comme Chez Soi","位子少，先訂","Comme Chez Soi, Budapest"],
+        ["Stand25 Bistro","","Stand25 Bisztró, Budapest"],
+        ["Kiskakukk","","Kiskakukk Étterem, Budapest"],
+        ["Retro Lángos","小吃：炸餅","Retro Lángos, Budapest"],
+        ["Molnár's","小吃：煙囪捲","Molnár's Kürtőskalács, Budapest"],
+        ["Ruszwurm","奶油蛋糕","Ruszwurm Cukrászda, Budapest"],
+        ["New York Café","喝咖啡就好","New York Café, Budapest"],
+      ],
+      lang:"hu-HU", phrases:[["你好", "Jó napot", "yo na-pot"], ["嗨（熟一點）", "Szia", "si-a"], ["謝謝", "Köszönöm", "kö-sö-nöm"], ["請／不客氣", "Kérem", "kay-rem"], ["不好意思", "Elnézést", "el-nay-zaysht"], ["買單", "A számlát, kérem", "a saam-laat kay-rem"], ["可以刷卡嗎？", "Fizethetek kártyával?", "fi-zet-he-tek kaar-tya-vaal"], ["廁所在哪？", "Hol van a mosdó?", "hol von a mosh-doe"], ["是／不是", "Igen / Nem", "i-gen / nem"], ["乾杯", "Egészségedre", "e-gays-shay-ged-re"], ["聖誕快樂", "Boldog karácsonyt", "bol-dog ka-raa-chonyt"]],
+      transport:{
+        app:"BudapestGO（BKK 官方，需註冊，各自帳號）",
+        ticket:"72 小時票 5,750 Ft / 人，開始時間選 <b>12/26 14:30</b>，到 12/29 14:30。證件選 BKK: Passport",
+        how:"<b>進地鐵站、或從公車前門上車時，要按 Boarding 或掃門邊 QR</b>，秀動畫給站務／司機。電車、一般公車不用掃。買完要等 2 分鐘生效、要有網路、截圖無效。罰 15,000 Ft",
+        scope:"地鐵、電車、公車；<b>城堡纜車 Sikló 不含</b>",
+        lines:[
+          ["M4","Keleti → Rákóczi tér（到住宿）"],
+          ["M2","國會大廈"],
+          ["電車 2","沿多瑙河"],
+          ["公車 16","上布達城堡"],
+        ],
+        extra:"Pay&GO：地鐵口刷卡買單程 500 Ft，只限 M1–M4 和 100E。<b>有 72 小時票就不要刷</b>。",
+      },
+      days:[
+        {arrive:true, d:"2026-12-26", w:"六", title:"抵達日：安頓＋多瑙河畔初體驗", alerts:["🎫 72 小時票 14:30 生效；進地鐵、公車前門要按 Boarding", "⚠️ Váci utca：菜單沒標價、路邊拉客的餐廳不要進"], items:[
+          ["14:35","抵達 Budapest-Keleti","M4 → Rákóczi tér，入住 Marone Suites"],
+          ["15:30–17:30","鏈子橋＋多瑙河岸散步","16:00 左右天黑點燈"],
+          ["17:30–19:00","Váci utca 逛街",""],
+          ["19:30","晚餐","Hungarikum Bisztró／Gettó Gulyás（訂位）"],
+        ]},
+        {d:"2026-12-27", w:"日", title:"城堡山＋夜間遊船（核心重頭戲）", alerts:["🚢 18:00 遊船：確認已訂票、碼頭位置", "🌆 16:00 左右天黑"], items:[
+          ["10:40","布達城堡","公車 16 上山，觀景平台"],
+          ["12:30","午餐","Ruszwurm Confectionery 百年甜點店"],
+          ["14:00–16:30","馬加什教堂＋漁人堡","待到 16:00–16:30 看國會大廈亮燈"],
+          ["18:00","多瑙河夜間遊船","室內暖氣船，約 1 小時（需訂）"],
+          ["19:30","New York Café","建議官網訂位"],
+        ]},
+        {d:"2026-12-28", w:"一", title:"國會大廈近距離巡禮＋精品慢活", alerts:["🧳 晚上整理行李：明早 08:30 前到 Nyugati"], items:[
+          ["10:30","國會大廈外觀＋多瑙河畔之鞋","M2 Kossuth tér"],
+          ["12:30","午餐","國會大廈周邊或市中心"],
+          ["14:30–17:30","安德拉什大街 → 英雄廣場","散步、逛精品店與特色咖啡館，走到英雄廣場看夜景"],
+          ["19:00","Menza 晚餐","回住宿整理行李"],
+        ]},
+        {d:"2026-12-29", w:"二", title:"移動日 → 布拉格", alerts:["⏰ 08:30 前到 Nyugati，退房不要拖", "🚆 車程約 7 小時：帶水和零食，前一晚在 ČD 查班次"], items:[
+          ["08:30 前","到 Budapest-Nyugati","Corvin-negyed 搭 M3 直達，或 M4 → Kálvin tér 轉 M3"],
+          ["09:30 → 16:23","🚆 ČD EC 278","車廂 371 · 座位 21 / 22"],
+        ], move:true, note:"退房不要拖到 10:00。"},
+      ],
+    },
+    {
+      id:"prg", name:"布拉格", flag:"🇨🇿", range:"12/29 – 1/3",
+      hotel:{name:"Airbnb", addr:"Ruská 225/4, 101 00 Praha 10-Vršovice, Czechia"},
+      food:[
+        ["Ribs of Prague","豬腳＋肋排兩人約 1,596 CZK，排 1/2 最後一頓","Ribs of Prague"],
+        ["Kantýna","牛肉韃靼、烤骨髓","Kantýna, Praha"],
+        ["Eska","1/1 早午餐","Eska Karlín, Praha"],
+        ["Naše maso","老城午餐小吃","Naše maso, Dlouhá, Praha"],
+      ],
+      lang:"cs-CZ", phrases:[["你好", "Dobrý den", "dob-ree den"], ["謝謝", "Děkuji", "dye-ku-yi"], ["請／不客氣", "Prosím", "pro-seem"], ["不好意思", "Promiňte", "pro-min-te"], ["買單", "Zaplatím, prosím", "za-pla-teem pro-seem"], ["可以刷卡嗎？", "Můžu platit kartou?", "moo-zhu pla-tit kar-toh"], ["廁所在哪？", "Kde je toaleta?", "gde ye toa-le-ta"], ["是／不是", "Ano / Ne", "a-no / ne"], ["乾杯", "Na zdraví", "na zdra-vee"], ["新年快樂", "Šťastný nový rok", "shtyast-nee no-vee rok"]],
+      transport:{
+        app:"PID Lítačka（官方，不用註冊）",
+        ticket:"<b>還沒買</b>，建議：12/29 先買 90 分鐘 46 CZK → 12/30 10:00 啟用 72 小時 340 CZK → 1/2 10:00 買 24 小時 140 CZK（一人 526 CZK）",
+        how:"<b>買票 ≠ 啟用</b>。在車站先按啟用，等 60 秒～2 分鐘倒數歸零再上車。不用掃 QR、不用按 Boarding。72 小時票啟用一次即可；90 分鐘票每趟一張。罰 2,000 CZK",
+        scope:"地鐵、電車、公車、無軌電車、渡輪；佩特任纜車 24/72 小時票含（07:00–22:15）",
+        lines:[
+          ["電車 22 / 23","布拉格城堡（Pražský hrad 站）"],
+          ["電車 9 / 22 / 23","Újezd 轉佩特任纜車"],
+          ["地鐵 A","Staroměstská／Můstek 老城"],
+          ["無軌 59 + 地鐵 A","機場備案（約 50–60 分）"],
+        ],
+        extra:"1/3 去機場：Bolt／Uber 約 400–700 CZK、25–35 分最省事。機場快線 AE 要另買 200 CZK，不划算。",
+      },
+      days:[
+        {arrive:true, d:"2026-12-29", w:"二", title:"抵達日：老城市集夜景", alerts:["🎫 先買 90 分鐘票：要啟用、等倒數歸零再上車"], items:[
+          ["16:23","抵達 Praha hl.n.","買 90 分鐘票，約 23 分到 Airbnb"],
+          ["18:00–20:00","老城廣場聖誕市集","天文鐘、提恩教堂夜景（市集到 1/6，10:00–22:00）"],
+          ["20:30","老城晚餐","早點休息"],
+        ]},
+        {d:"2026-12-30", w:"三", title:"城堡日：城堡＋小城＋查理大橋", alerts:["🎫 10:00 啟用 72 小時票", "⏰ 聖維特大教堂最後入場 15:40"], items:[
+          ["10:00","啟用 72 小時票",""],
+          ["10:30","布拉格城堡","聖維特大教堂（最後入場 15:40）、黃金巷、舊皇宮"],
+          ["13:30–15:00","小城區午餐、咖啡",""],
+          ["15:30–17:30","查理大橋","天黑前河景"],
+          ["18:00","瓦茨拉夫廣場市集","晚餐老城或新城"],
+        ]},
+        {d:"2026-12-31", w:"四", title:"跨年夜：白天輕鬆、晚上倒數", alerts:["🍽️ 跨年晚餐要訂位", "👥 23:00 後老城廣場非常擠，沒有官方煙火"], items:[
+          ["10:30–13:00","佩特任山丘／萊特納公園","看全景"],
+          ["13:00–16:00","回 Airbnb 休息換裝",""],
+          ["16:00–18:30","瓦茨拉夫廣場市集","先吃點東西"],
+          ["19:00","跨年晚餐（需訂位）",""],
+          ["23:00 前","老城廣場倒數","沒有官方煙火，23:00 後非常擠"],
+        ]},
+        {d:"2027-01-01", w:"五", title:"元旦慢活日", alerts:["🛍️ 元旦：大型商店關門，餐廳可能縮短營業"], items:[
+          ["10:00","老城廣場市集","11:00 進老城政廳；大型商店關門"],
+          ["14:00–17:00","伏爾塔瓦河岸／佩特任瞭望塔","或咖啡館坐一下午"],
+          ["晚上","Vršovice 附近吃飯","營業時間可能縮短"],
+        ]},
+        {d:"2027-01-02", w:"六", title:"火藥塔＋老城深度日＋補買", alerts:["🎫 72 小時票到期，10:00 買 24 小時票", "⏰ 火藥塔 10:00–11:00 半價", "🚫 伴手禮別買豬肉製品（香腸、火腿、薩拉米），帶回台灣罰 20 萬"], items:[
+          ["10:00","買 24 小時票","72 小時票到期"],
+          ["10:30","火藥塔 Prašná brána","爬 186 階到 44 公尺觀景台；10:00–11:00 半價 100 CZK（平常 200），現場買。旁邊是市民會館"],
+          ["12:00–13:00","高堡 Vyšehrad（有時間再去）","看河景，或直接留在老城"],
+          ["13:00–16:00","老城巷弄、伴手禮補買","商店恢復營業"],
+          ["16:30–19:00","Náplavka 河岸／跳舞的房子","最後一頓正式晚餐"],
+        ]},
+        {d:"2027-01-03", w:"日", title:"回程日", alerts:["⏰ 07:00 出發去機場", "❓ 機場交通還沒決定"], items:[
+          ["07:00–07:30","出發去機場","Bolt／Uber，或無軌 59 + 地鐵 A"],
+          ["10:30","✈️ 布拉格起飛","1/4 05:25 抵達台灣"],
+        ], move:true, note:"機場交通待定：叫車還是大眾運輸。"},
+      ],
+    },
+  ],
+  trains:[
+    {city:"vie", date:"12/26（六）", from:"Wien Hbf", to:"Budapest-Keleti", dep:"11:40", arr:"14:35", no:"ÖBB RJX 61",
+     seat:"Wagen 22 · Fenster 31 / 32", tip:"PDF 票建議 A4 列印"},
+    {city:"bud", date:"12/29（二）", from:"Budapest-Nyugati", to:"Praha hl.n.", dep:"09:30", arr:"16:23", no:"ČD EC 278",
+     seat:"車廂 371 · 座位 21 / 22", tip:"08:30 前到站"},
+  ],
+  // 匯出到行事曆的提醒（tools/ics.mjs 會讀這裡產生 trip.ics；時間帶時區，alarms 是提前幾分鐘提醒）
+  // 這份檔案是公開的：description 不要放訂位代號
+  events:[
+    {id:"fly-out", start:"2026-12-21T23:35+08:00", end:"2026-12-22T06:50+01:00", title:"✈️ 去程：桃園 T1 → 維也納", loc:"Taoyuan International Airport Terminal 1", desc:"抵達後由訂房的機場接送到 Habyt Vienna", alarms:[180]},
+    {id:"belvedere", start:"2026-12-23T10:30+01:00", end:"2026-12-23T12:00+01:00", title:"🎨 上美景宮入場（已訂 10:30）", loc:"Oberes Belvedere, Prinz-Eugen-Straße 27, 1030 Wien", desc:"克林姆《吻》在上美景宮", alarms:[60]},
+    {id:"schonbrunn", start:"2026-12-24T13:30+01:00", end:"2026-12-24T14:30+01:00", title:"🏰 熊布朗宮 Grand Tour（13:30–13:45 入場）", loc:"Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien", desc:"遲到票失效！U4 Schönbrunn 站", alarms:[75,30]},
+    {id:"salm", start:"2026-12-24T16:30+01:00", end:"2026-12-24T18:30+01:00", title:"🍺 平安夜晚餐 Salm Bräu（暫定）", loc:"Salm Bräu, Rennweg 8, 1030 Wien", desc:"確認是否已訂位；12/24 晚上多數餐廳打烊", alarms:[60]},
+    {id:"krah", start:"2026-12-25T19:00+01:00", end:"2026-12-25T21:00+01:00", title:"🍺 聖誕節晚餐 Krah Krah（暫定）", loc:"Krah Krah, Rabensteig 8, 1010 Wien", desc:"確認是否已訂位", alarms:[60]},
+    {id:"train-vie-bud", start:"2026-12-26T11:40+01:00", end:"2026-12-26T14:35+01:00", title:"🚆 ÖBB RJX 61 維也納 → 布達佩斯", loc:"Wien Hauptbahnhof", desc:"Wagen 22 · Fenster 31 / 32。訂位代號在網站「交通」頁輸入密語查看", alarms:[120,45]},
+    {id:"cruise", start:"2026-12-27T18:00+01:00", end:"2026-12-27T19:00+01:00", title:"🚢 多瑙河夜間遊船", loc:"Budapest, Danube", desc:"確認是否已訂票、碼頭位置", alarms:[60]},
+    {id:"train-bud-prg", start:"2026-12-29T09:30+01:00", end:"2026-12-29T16:23+01:00", title:"🚆 ČD EC 278 布達佩斯 → 布拉格", loc:"Budapest-Nyugati pályaudvar", desc:"08:30 前到 Nyugati。車廂 371 · 座位 21 / 22", alarms:[150,75]},
+    {id:"pid72", start:"2026-12-30T10:00+01:00", end:"2026-12-30T10:10+01:00", title:"🎫 PID Lítačka：啟用 72 小時票", loc:"", desc:"在車站先啟用，等倒數歸零再上車", alarms:[0]},
+    {id:"pid24", start:"2027-01-02T10:00+01:00", end:"2027-01-02T10:10+01:00", title:"🎫 PID Lítačka：買 24 小時票（72 小時票到期）", loc:"", desc:"這張也含 1/3 去機場的無軌電車 59 + 地鐵 A", alarms:[0]},
+    {id:"to-airport", start:"2027-01-03T07:00+01:00", end:"2027-01-03T08:00+01:00", title:"🚕 出發去布拉格機場", loc:"Václav Havel Airport Prague", desc:"Bolt / Uber 約 25–35 分鐘", alarms:[30]},
+    {id:"fly-back", start:"2027-01-03T10:30+01:00", end:"2027-01-04T05:25+08:00", title:"✈️ 回程：布拉格 → 台灣", loc:"Václav Havel Airport Prague", desc:"1/4 05:25 抵達台灣", alarms:[180]},
+  ],
+  // 緊急資訊：代表處電話來自各館處官網（roc-taiwan.org），2026-12-13 查
+  sos:{
+    eu:"112",
+    mofa:{label:"外交部緊急聯絡中心（自付國際電話費）", tel:"+886-800-085-095"},
+    countries:[
+      {city:"vie", name:"奧地利", police:"133", ambulance:"144",
+       office:"駐奧地利台北經濟文化代表處", emergency:"+43-664-345-0455", phone:"+43-1-2124720", addr:"Wagramer Str. 19/11. OG, 1220 Wien, Austria"},
+      {city:"bud", name:"匈牙利", police:"107", ambulance:"104",
+       office:"駐匈牙利台北代表處", emergency:"+36-30-964-1546", phone:"+36-1-266-2884", addr:"Rákóczi út 1-3/II, 1088 Budapest, Hungary"},
+      {city:"prg", name:"捷克", police:"158", ambulance:"155",
+       office:"駐捷克台北經濟文化辦事處", emergency:"+420-603-166-707", phone:"+420-233-320-606", addr:"Evropská 2590/33c, 160 00 Praha 6, Czech Republic"},
+    ],
+  },
+  todos:[
+    {id:"belv", t:"12/23 10:30 美景宮門票", done:true},
+    {id:"schb", t:"12/24 13:30 熊布朗宮門票", done:true},
+    {id:"xmas24", t:"12/24 16:30 Salm Bräu 訂位（第一順位，官網不用預付）"},
+    {id:"xmas25", t:"12/25 19:00 Krah Krah 訂位（第一順位）"},
+    {id:"central", t:"12/24 Café Central 訂位（第一順位）"},
+    {id:"sacher", t:"12/23 Café Sacher 訂位"},
+    {id:"boat", t:"12/27 18:00 多瑙河夜間遊船（必訂）"},
+    {id:"nyc", t:"New York Café 訂位"},
+    {id:"hung", t:"Hungarikum Bisztró 訂位"},
+    {id:"menza", t:"Menza 訂位"},
+    {id:"parl", t:"（選）國會大廈內部導覽門票"},
+    {id:"nye", t:"12/31 布拉格跨年晚餐訂位"},
+    {id:"wien", t:"WienMobil 7 日票（兩人）"},
+    {id:"bkk", t:"BudapestGO 註冊＋72 小時票（兩人）"},
+    {id:"pid", t:"下載 PID Lítačka"},
+    {id:"print", t:"列印 ÖBB 火車票 PDF"},
+    {id:"airport", t:"決定 1/3 機場交通"},
+    {id:"ins2", t:"確認旅平險含海外突發疾病醫療；查機票是哪張卡刷的、有沒有附不便險"},
+    {id:"esim", t:"買歐洲多國 eSIM（兩支手機），在台灣先安裝好"},
+    {id:"phones", t:"兩支手機都：網站加入主畫面並解鎖密語、加入行事曆、交通 App 登入買票"},
+    {id:"printcd", t:"列印 ČD 火車票（12/29 布達佩斯 → 布拉格），兩支手機也各存一份"},
+    {id:"offline", t:"Google Maps 下載三城離線地圖；Google 翻譯下載德文、匈牙利文、捷克文"},
+    {id:"iphone", t:"iPhone 開「尋找」和「失竊裝置保護」，出發前備份"},
+    {id:"citytax", t:"看 Booking／Airbnb 確認信：觀光稅有沒有要到住宿現場付"},
+  ],
+  // 打包清單（勾選存在手機，用法和待辦一樣）
+  packing:[
+    {g:"證件與錢", items:[
+      ["passport","護照"],["ticket","機票／電子機票、訂房確認"],["obb","印好的 ÖBB 火車票（A4）"],
+      ["cards","信用卡兩張以上（分開放）"],["cash","少量歐元現金（市集小攤、公廁）"],["ins","旅平險保單資料"],
+    ]},
+    {g:"手機與電子", items:[
+      ["sim","歐洲多國 eSIM（兩支手機都裝好）"],["apps","三城交通 App 下載、登入、買好票"],["charger","充電器、線"],
+      ["bank","行動電源（放隨身行李，機上不能使用、充電）"],["plug","歐規雙圓腳轉接頭（三國通用）"],
+    ]},
+    {g:"保暖衣物（白天約 0°C 上下）", items:[
+      ["coat","羽絨外套"],["thermal","發熱衣褲"],["hat","毛帽、手套、圍巾"],
+      ["shoes","好走、防滑的鞋"],["socks","厚襪子"],["dress","平安夜／跨年晚餐穿的衣服"],
+    ]},
+    {g:"其他", items:[
+      ["warmer","暖暖包"],["meds","常備藥（感冒、腸胃、止痛）＋個人用藥"],["lip","護唇膏、乳液（天氣乾冷）"],
+      ["umbrella","摺疊傘"],["bag","購物袋（商店袋子要另外買）"],["toilet","盥洗用品"],["bottle","水壺（三國自來水可以直接喝）"],
+      ["carryon","登機箱放一套換洗衣物、保暖外套、常用藥（防行李晚到）"],
+    ]},
+  ],
+};
+
+// 景點地圖：key 為行程標題，或「日期|標題」（標題重複時用）；第 3 欄 "alt" 代表備案，不當交通起訖點
+const PLACES = {
+  // 維也納
+  "Café Demel 早午餐":[["Café Demel","Café Demel, Kohlmarkt 14, Wien"]],
+  "史蒂芬大教堂＋精品黃金區":[["史蒂芬大教堂","Stephansdom, Wien"],["Graben","Graben, 1010 Wien"],["Kohlmarkt","Kohlmarkt, 1010 Wien"],["Goldenes Quartier","Goldenes Quartier, Wien"]],
+  "天黑點燈連發":[["Am Hof 市集","Weihnachtsmarkt Am Hof, Wien"],["Freyung 市集","Altwiener Christkindlmarkt Freyung, Wien"],["市政廳廣場市集","Wiener Christkindlmarkt Rathausplatz"]],
+  "2026-12-22|晚餐":[["Figlmüller","Figlmüller Wollzeile, Wien"],["Bitzinger","Bitzinger Würstelstand Albertina, Wien","alt"]],
+  "美景宮 Upper Belvedere ✅":[["上美景宮","Oberes Belvedere, Wien"]],
+  "卡爾教堂聖誕市集":[["卡爾教堂","Karlskirche, Wien"]],
+  "Spittelberg 市集＋設計小店":[["Spittelberg 市集","Weihnachtsmarkt Spittelberg, Wien"],["Neubaugasse","Neubaugasse, 1070 Wien"]],
+  "瑪麗亞特蕾莎廣場 → 國家歌劇院夜景":[["瑪麗亞特蕾莎廣場","Maria-Theresien-Platz, Wien"],["國家歌劇院","Wiener Staatsoper"]],
+  "Café Sacher 晚餐":[["Café Sacher","Café Sacher Wien, Philharmoniker Str. 4"]],
+  "霍夫堡外觀＋Café Central 早餐":[["霍夫堡","Hofburg, Wien"],["Café Central","Café Central, Herrengasse 14, Wien"],["Café Landtmann","Café Landtmann, Wien","alt"]],
+  "熊布朗宮 Grand Tour ✅":[["熊布朗宮","Schloss Schönbrunn, Wien"]],
+  "平安夜晚餐：Salm Bräu 啤酒館":[["Salm Bräu","Salm Bräu, Rennweg 8, 1030 Wien"]],
+  "百水公寓＋百水藝術村":[["百水公寓","Hundertwasserhaus, Wien"],["百水藝術村","Hundertwasser Village, Wien"]],
+  "市集二刷＋咖啡館":[["史蒂芬廣場市集","Christkindlmarkt Stephansplatz, Wien"],["市政廳廣場市集","Wiener Christkindlmarkt Rathausplatz"]],
+  "聖誕節晚餐：Krah Krah 啤酒小館":[["Krah Krah","Krah Krah, Rabensteig 8, 1010 Wien"]],
+  "退房 → Wien Hbf":[["Wien Hbf","Wien Hauptbahnhof"]],
+  // 布達佩斯
+  "抵達 Budapest-Keleti":[["Keleti 車站","Budapest-Keleti pályaudvar"],["Marone Suites","Horváth Mihály tér 15, 1082 Budapest"]],
+  "鏈子橋＋多瑙河岸散步":[["鏈子橋","Széchenyi Chain Bridge, Budapest"]],
+  "Váci utca 逛街":[["Váci utca","Váci utca, Budapest"]],
+  "2026-12-26|晚餐":[["Hungarikum Bisztró","Hungarikum Bisztró, Budapest"],["Gettó Gulyás","Gettó Gulyás, Budapest","alt"]],
+  "布達城堡":[["布達城堡","Buda Castle, Budapest"]],
+  "2026-12-27|午餐":[["Ruszwurm","Ruszwurm Cukrászda, Budapest"]],
+  "馬加什教堂＋漁人堡":[["馬加什教堂","Matthias Church, Budapest"],["漁人堡","Fisherman's Bastion, Budapest"]],
+  "New York Café":[["New York Café","New York Café, Budapest"]],
+  "國會大廈外觀＋多瑙河畔之鞋":[["國會大廈","Hungarian Parliament Building, Budapest"],["多瑙河畔之鞋","Shoes on the Danube Bank, Budapest"]],
+  "安德拉什大街 → 英雄廣場":[["安德拉什大街","Andrássy út, Budapest"],["英雄廣場","Heroes' Square, Budapest"]],
+  "Menza 晚餐":[["Menza","Menza, Liszt Ferenc tér 2, Budapest"]],
+  "到 Budapest-Nyugati":[["Nyugati 車站","Budapest-Nyugati pályaudvar"]],
+  // 布拉格
+  "抵達 Praha hl.n.":[["Praha hl.n.","Praha hlavní nádraží"],["Airbnb","Ruská 225/4, 101 00 Praha 10-Vršovice"]],
+  "回 Airbnb 休息換裝":[["Airbnb","Ruská 225/4, 101 00 Praha 10-Vršovice"]],
+  "老城廣場聖誕市集":[["老城廣場","Staroměstské náměstí, Praha"],["天文鐘","Prague Astronomical Clock"]],
+  "布拉格城堡":[["布拉格城堡","Prague Castle"],["聖維特大教堂","St. Vitus Cathedral, Prague"],["黃金巷","Golden Lane, Prague"]],
+  "小城區午餐、咖啡":[["小城區","Malá Strana, Praha"]],
+  "查理大橋":[["查理大橋","Charles Bridge, Prague"]],
+  "瓦茨拉夫廣場市集":[["瓦茨拉夫廣場","Václavské náměstí, Praha"]],
+  "佩特任山丘／萊特納公園":[["佩特任瞭望塔","Petřín Lookout Tower, Prague"],["萊特納公園","Letná Park, Prague"]],
+  "老城廣場倒數":[["老城廣場","Staroměstské náměstí, Praha"]],
+  "老城廣場市集":[["老城廣場","Staroměstské náměstí, Praha"],["老城政廳","Old Town Hall, Prague"]],
+  "伏爾塔瓦河岸／佩特任瞭望塔":[["佩特任瞭望塔","Petřín Lookout Tower, Prague"]],
+  "火藥塔 Prašná brána":[["火藥塔","Prašná brána, Praha"],["市民會館","Obecní dům, Praha"]],
+  "高堡 Vyšehrad（有時間再去）":[["高堡","Vyšehrad, Praha"]],
+  "Náplavka 河岸／跳舞的房子":[["Náplavka","Náplavka, Praha"],["跳舞的房子","Dancing House, Prague"]],
+  "出發去機場":[["布拉格機場","Václav Havel Airport Prague"]],
+  "✈️ 布拉格起飛":[["布拉格機場","Václav Havel Airport Prague"]],
+};
+
+const COLOR = {vie:"var(--vie)", bud:"var(--bud)", prg:"var(--prg)"};
+const SPEAK = "speechSynthesis" in window;
+function say(text, lang){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=.8;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(lang.slice(0,2)));
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+const FX = [
+  {k:"EUR", sym:"€", name:"歐元", city:"vie", dp:2, quick:[1,3,5,10,20,30,50,100,200]},
+  {k:"HUF", sym:"Ft", name:"福林", city:"bud", dp:0, quick:[500,1000,2000,3000,5000,10000,15000,20000,50000]},
+  {k:"CZK", sym:"Kč", name:"克朗", city:"prg", dp:0, quick:[50,100,200,300,500,1000,1500,2000,5000]},
+  {k:"TWD", sym:"NT$", name:"台幣", dp:0, quick:[100,300,500,1000,2000,3000,5000,10000]},
+];
+const $ = s => document.querySelector(s);
+const map = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+// 測試用：網址加 ?now=2026-12-24T15:10 可以模擬旅行中的時間
+const NOW = () => { const q=new URLSearchParams(location.search).get("now"); return q ? new Date(q) : new Date(); };
+const todayISO = (() => { const n=NOW(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); })();
+const fmt = iso => { const [,m,d]=iso.split("-"); return (+m)+"/"+(+d); };
+
+const dir = (a,b) => "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b);
+function legRow(from, to, fromHotel, toHotel){
+  const label = fromHotel ? `從住宿出發 → ${to.l}` : toHotel ? `回住宿（${from.l} →）` : `${from.l} → ${to.l}`;
+  return `<li class="leg"><span class="t">↓</span><a href="${dir(from.q,to.q)}" target="_blank" rel="noopener">🚇 怎麼去：${label}</a></li>`;
+}
+
+const alertsHTML = day => day.alerts&&day.alerts.length ? `<div class="alerts">${day.alerts.map(a=>`<span>${a}</span>`).join("")}</div>` : "";
+
+// 天氣：Open-Meteo（免金鑰），有網路時最多 3 小時更新一次，存在手機上，離線顯示上次的資料
+const GEO = {vie:[48.21,16.37], bud:[47.50,19.04], prg:[50.08,14.44]};
+const WX_KEY = "trip-wx";
+const wxIcon = c => c===0?["☀️","晴"]:c<=2?["🌤️","晴時多雲"]:c===3?["☁️","陰"]:c<=48?["🌫️","霧"]:c<=57?["🌦️","毛毛雨"]:c<=67?["🌧️","雨"]:c<=77?["🌨️","雪"]:c<=82?["🌦️","陣雨"]:c<=86?["🌨️","陣雪"]:["⛈️","雷雨"];
+function paintWx(){
+  let s=null; try{ s=JSON.parse(localStorage.getItem(WX_KEY)); }catch(e){}
+  document.querySelectorAll("[data-wx]").forEach(el=>{
+    const [c,d]=el.dataset.wx.split("|"), w=s&&s.data&&s.data[c]&&s.data[c][d];
+    if(!w){ el.innerHTML=""; return; }
+    const [i,t]=wxIcon(w.code), at=new Date(s.at);
+    el.innerHTML=`${i} ${Math.round(w.min)}°～${Math.round(w.max)}°C ${t}${w.pop>=30?` · 降水機率 ${w.pop}%`:""}`;
+    el.title=`天氣預報，${at.getMonth()+1}/${at.getDate()} ${String(at.getHours()).padStart(2,"0")}:${String(at.getMinutes()).padStart(2,"0")} 更新`;
+    el.classList.toggle("stale", Date.now()-s.at>24*3600e3);
+  });
+}
+async function loadWx(){
+  let s=null; try{ s=JSON.parse(localStorage.getItem(WX_KEY)); }catch(e){}
+  if(navigator.onLine===false || (s && Date.now()-s.at<3*3600e3)) return;
+  try{
+    const ids=Object.keys(GEO);
+    const url="https://api.open-meteo.com/v1/forecast?latitude="+ids.map(k=>GEO[k][0]).join(",")+"&longitude="+ids.map(k=>GEO[k][1]).join(",")+
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=16";
+    const res=await fetch(url); if(!res.ok) return;
+    const arr=await res.json(), data=(s&&s.data)||{};
+    ids.forEach((k,n)=>{ const d=arr[n].daily; data[k]=data[k]||{};
+      d.time.forEach((t,j)=>{ if(d.weather_code[j]!=null) data[k][t]={code:d.weather_code[j],max:d.temperature_2m_max[j],min:d.temperature_2m_min[j],pop:d.precipitation_probability_max[j]}; }); });
+    localStorage.setItem(WX_KEY, JSON.stringify({at:Date.now(), data}));
+    paintWx();
+  }catch(e){}
+}
+
+function dayCard(c, day){
+  const today = day.d === todayISO;
+  return `<div class="card day ${today?"is-today":""}" id="d-${c.id}-${day.d}" style="--c:${COLOR[c.id]}">
+    <h3><span class="tag ${c.id}">${c.name}</span><span class="date">${fmt(day.d)}（${day.w}）</span>${today?" ⭐ 今天":""}</h3>
+    <div class="theme">${day.title}</div>
+    <div class="wx" data-wx="${c.id}|${day.d}"></div>
+    ${alertsHTML(day)}
+    <ol class="tl">${(()=>{
+      const hotel = {l:"🏨 "+c.hotel.name, q:c.hotel.addr};
+      let prev = day.arrive ? null : hotel, out = "";
+      day.items.forEach(([t,b,s])=>{
+        const p = PLACES[day.d+"|"+b] || PLACES[b];
+        if(p && prev && prev.q !== p[0][1]) out += legRow(prev, {l:p[0][0], q:p[0][1]}, prev===hotel);
+        const links = p ? `<span class="maps">${p.map(([l,q])=>`<a href="${map(q)}" target="_blank" rel="noopener">📍${l}</a>`).join("")}</span>` : "";
+        out += `<li><span class="t">${t}</span><span class="what"><b>${b}</b>${s?`<small>${s}</small>`:""}${links}</span></li>`;
+        if(p){ const main=p.filter(x=>x[2]!=="alt"), last=main[main.length-1]; prev={l:last[0], q:last[1]}; }
+      });
+      if(!day.move && prev && prev !== hotel && prev.q !== hotel.q) out += legRow(prev, hotel, false, true);
+      return out;
+    })()}</ol>
+    ${day.note?`<div class="note ${day.note.startsWith("⚠️")?"warn":""}">${day.note}</div>`:""}
+  </div>`;
+}
+
+function trainCard(tr){
+  return `<div class="card"><div class="ticket" style="--c:${COLOR[tr.city]}"><div class="side"></div><div style="flex:1">
+    <div style="color:var(--muted);font-size:13px">${tr.date}｜${tr.no}</div>
+    <div class="big">${tr.dep} ${tr.from} → ${tr.arr} ${tr.to}</div>
+    <div class="kv" style="margin-top:6px"><b>座位</b><span>${tr.seat}</span><b>訂位代號</b><span data-secret="${esc(tr.no)}">🔒 <a href="#tr-lock">輸入密語後顯示</a></span><b>提醒</b><span>${tr.tip}</span></div>
+  </div></div></div>`;
+}
+
+function transportCard(c){
+  const t=c.transport;
+  return `<div class="card" style="border-left:5px solid ${COLOR[c.id]}">
+    <h3>🚇 ${c.name}交通</h3>
+    <div class="kv"><b>App</b><span>${t.app}</span><b>票</b><span>${t.ticket}</span><b>怎麼用</b><span>${t.how}</span><b>範圍</b><span>${t.scope}</span></div>
+    <table class="compare" style="margin-top:10px"><tr><th>路線</th><th>去哪</th></tr>
+      ${t.lines.map(([l,w])=>`<tr><td style="white-space:nowrap"><b>${l}</b></td><td>${w}</td></tr>`).join("")}</table>
+    <div class="note">${t.extra}</div>
+  </div>`;
+}
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1600); }
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("已複製");
+}
+const esc = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const copyBtn = (text,label="📋 複製地址") => `<button class="btn" data-copy="${esc(text)}">${label}</button>`;
+const hotelCard = (c,withTitle) => `<div class="card" style="border-left:5px solid ${COLOR[c.id]}">
+  ${withTitle?`<h3>${c.flag} ${c.name} <small style="color:var(--muted);font-weight:400">${c.range}</small></h3>`:`<h3>🏨 住宿</h3>`}
+  <div><b>${c.hotel.name}</b></div><div style="font-size:14px;user-select:all">${c.hotel.addr}</div>
+  <div class="row"><span class="maps" style="margin:0"><a href="${map(c.hotel.addr)}" target="_blank" rel="noopener">📍 地圖</a></span>${copyBtn(c.hotel.addr)}</div></div>`;
+
+const startMin = t => { const m=t.match(/(\d{1,2}):(\d{2})/); return m ? (+m[1])*60+(+m[2]) : null; };
+const placesOf = (day,b) => PLACES[day.d+"|"+b] || PLACES[b];
+const mainPlaces = p => p ? p.filter(x=>x[2]!=="alt") : [];
+const dur = mins => mins<60 ? `${mins} 分鐘` : `${Math.floor(mins/60)} 小時${mins%60?` ${mins%60} 分`:""}`;
+function statusHTML(allDays){
+  const now=NOW(), iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const off = navigator.onLine===false ? `<div class="off">📴 離線中：顯示上次存下的版本，地圖和路線按鈕要有網路</div>` : "";
+  const end=new Date("2027-01-04T05:25:00+08:00");
+  const [y,m,d]=iso.split("-").map(Number);
+  const daysLeft=Math.round((Date.UTC(2026,11,21)-Date.UTC(y,m-1,d))/86400000);
+  if(daysLeft>0) return off+`✈️ 距離出發還有 <b>${daysLeft}</b> 天（12/21 23:35 桃園 T1）`;
+  if(daysLeft===0) return off+"✈️ 今天出發！23:35 桃園 T1";
+  if(now>end) return off+"🏠 旅程結束，歡迎回家";
+  const todays=allDays.filter(x=>x.d.d===iso);
+  if(!todays.length) return off+"✈️ 飛行中";
+  const last=todays[todays.length-1];
+  const items=todays.flatMap(x=>x.d.items.map(([t,b,s])=>({c:x.c,day:x.d,t,b,s,start:startMin(t),p:placesOf(x.d,b)}))).filter(i=>i.start!=null);
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const curIdx=items.map(i=>i.start<=nowMin).lastIndexOf(true);
+  const cur=items[curIdx], nxt=items[curIdx+1];
+  const focus=cur||nxt||{c:last.c,day:last.d};  // 移動日早上還在前一個城市
+  let html=off+`📍 今天 ${fmt(iso)}（${focus.day.w}）· ${focus.c.name}：${focus.day.title}<div class="wx" data-wx="${focus.c.id}|${iso}"></div>`+alertsHTML(focus.day);
+  // 交通起點：目前或之前最近一個有地點的項目，否則住宿
+  let from=null;
+  for(let k=curIdx;k>=0;k--){ const mp=mainPlaces(items[k].p); if(mp.length){ const l=mp[mp.length-1]; from={l:l[0],q:l[1]}; break; } }
+  const city=(nxt||cur||{c:last.c}).c, hotel={l:"🏨 "+city.hotel.name,q:city.hotel.addr};
+  if(!from) from=hotel;
+  if(cur) html+=`<div class="nowrow"><span class="lbl">現在</span><span><b>${cur.t}</b> ${cur.b}</span></div>`;
+  if(nxt){
+    const to=nxt.p&&nxt.p[0];
+    html+=`<div class="nowrow"><span class="lbl">下一站</span><span><b>${nxt.t}</b> ${nxt.b}<small>還有 ${dur(nxt.start-nowMin)}</small></span></div>`;
+    if(to) html+=`<div class="maps">${from.q!==to[1]?`<a href="${dir(from.q,to[1])}" target="_blank" rel="noopener">🚇 怎麼去（從 ${from.l}）</a>`:""}<a href="${map(to[1])}" target="_blank" rel="noopener">📍 ${to[0]}</a><a href="#${nxt.c.id}-${nxt.day.d}">看今天全部</a></div>`;
+  } else {
+    html+=`<div class="nowrow"><span class="lbl">下一站</span><span>今天的行程都結束了</span></div>`;
+    if(!last.d.move && from.q!==hotel.q) html+=`<div class="maps"><a href="${dir(from.q,hotel.q)}" target="_blank" rel="noopener">🚇 回住宿</a></div>`;
+  }
+  return html;
+}
+const telHref = n => "tel:"+n.replace(/[^+\d]/g,"");
+function bindCopy(root=document){ root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy)); }
+
+function render(){
+  const tabs=[["home","總覽"],...TRIP.cities.map(c=>[c.id,c.flag+" "+c.name]),["tr","🚆 交通"],["fx","💱 換算"],["todo","✅ 待辦"],["sos","🆘 緊急"]];
+  const allDays = TRIP.cities.flatMap(c=>c.days.map(d=>({c,d})));
+  const todays = allDays.filter(x=>x.d.d===todayISO);
+  const todayKey = todays.length ? `${todays[todays.length-1].c.id}-${todayISO}` : null;
+  $("#nav").innerHTML = (todayKey?`<button class="today" data-today>⭐ 今天</button>`:"") +
+    tabs.map(([id,l])=>`<button data-tab="${id}">${l}</button>`).join("");
+
+  // status：倒數／現在＋下一站（每分鐘更新）
+  const paintStatus = () => { $("#status").innerHTML = statusHTML(allDays); bindCopy(); paintWx(); };
+  paintStatus(); clearInterval(render.timer); render.timer=setInterval(paintStatus, 60000);
+  window.addEventListener("online", paintStatus); window.addEventListener("offline", paintStatus);
+
+  // 每日一覽（含出發／抵達日）
+  const rows = [
+    {d:"2026-12-21", w:"一", tag:"", title:"✈️ 23:35 桃園 T1 出發", href:"#home"},
+    ...allDays.filter((x,i,a)=>!(x.d.move && a[i+1] && a[i+1].d.d===x.d.d))
+      .map(x=>({d:x.d.d, w:x.d.w, tag:`<span class="tag ${x.c.id}">${x.c.name}</span>`, title:x.d.title, href:`#${x.c.id}-${x.d.d}`})),
+    {d:"2027-01-04", w:"一", tag:"", title:"🏠 05:25 抵達台灣", href:"#home"},
+  ];
+
+  let html = `<section data-sec="home">
+    <h2>✈️ 航班</h2>
+    ${TRIP.flights.map(f=>`<div class="card"><div class="kv"><b>${f.label}</b><span><b style="color:var(--ink)">${f.dep}</b> ${f.from} → <b style="color:var(--ink)">${f.arr}</b> ${f.to}</span></div></div>`).join("")}
+    <div class="card"><h3>📅 加入 iPhone 行事曆</h3>
+      <div style="font-size:14px">一次加入 ${TRIP.events.length} 個重要時間（航班、火車、熊布朗宮入場、晚餐、買票），每個都設好提醒，<b>沒網路也會響</b>。</div>
+      <div class="row"><a class="btn" href="trip.ics">📅 加入行事曆</a></div>
+      <div class="note">iPhone：點了之後選「全部加入」。兩支手機各加一次。行程改了要重新加入時，先刪掉舊的，避免重複。</div></div>
+    <div class="card"><h3>🗺️ 所有景點匯入 Google 地圖</h3>
+      <div style="font-size:14px">行程裡的 📍 景點、住宿、餐廳候選，每個城市一個檔，匯入後變成一張自己的地圖，手機 Google Maps 的「已儲存 → 地圖」就看得到，逛街時可以看附近還有哪些點。</div>
+      <div class="row">${TRIP.cities.map(c=>`<a class="btn" href="places-${c.id}.csv" download>${c.flag} ${c.name}</a>`).join("")}</div>
+      <div class="note"><b>要用電腦做一次</b>（手機不能匯入）：打開 mymaps.google.com → 建立新地圖 → 圖層下的「匯入」→ 選檔案 → 位置欄勾「地址」→ 標題欄選「名稱」。三個檔各匯入成一個圖層（按「新增圖層」再匯入）。登入的 Google 帳號要和手機上的一樣。</div></div>
+    <h2>🏨 住宿</h2>
+    ${TRIP.cities.map(c=>hotelCard(c,true)).join("")}
+    <h2>🗓️ 每日一覽 <small style="color:var(--muted);font-weight:400;font-size:13px">點一下跳到那天</small></h2>
+    <div class="card"><table class="compare">${rows.map(r=>`<tr class="link" data-href="${r.href}"${r.d===todayISO?' style="background:rgba(201,161,74,.15)"':""}><td style="white-space:nowrap">${fmt(r.d)}（${r.w}）</td><td>${r.tag}</td><td>${r.title}</td></tr>`).join("")}</table></div>
+  </section>`;
+
+  TRIP.cities.forEach(c=>{
+    html += `<section data-sec="${c.id}"><h2>${c.flag} ${c.name} ${c.range}</h2>
+      <div class="datebar">${c.days.map(d=>`<a href="#${c.id}-${d.d}"${d.d===todayISO?' class="today"':""}>${fmt(d.d)}<small>${d.w}</small></a>`).join("")}</div>
+      ${hotelCard(c,false)}
+      ${transportCard(c)}
+      ${c.days.map(d=>dayCard(c,d)).join("")}
+      ${c.food?`<div class="card"><h3>🍽️ 餐廳候選（暫定）</h3><ul class="chk">${c.food.map(([n,d,q])=>`<li><span><b>${n}</b>${d?`<small style="color:var(--muted)">　${d}</small>`:""}<span class="maps"><a href="${map(q)}" target="_blank" rel="noopener">📍 地圖</a></span></span></li>`).join("")}</ul></div>`:""}
+      ${c.phrases?`<div class="card"><h3>💬 常用語</h3><table class="compare phr">${c.phrases.map(([zh,loc,pr],i)=>`<tr><td>${zh}</td><td><b>${loc}</b><small>${pr}</small></td><td style="width:52px;text-align:right">${SPEAK?`<button class="say" data-say="${c.id}:${i}" aria-label="播放發音">🔊</button>`:""}</td></tr>`).join("")}</table>
+        <div class="note">讀音是大概的拼法，${SPEAK?"按 🔊 用手機內建語音念給你聽（通常不用網路；手機沒有這個語言的語音時會念得怪怪的），":""}直接把畫面給對方看也可以。英語在觀光區大多通。${c.id==="prg"?"注意捷克語的 <b>Ano</b> 是「是」。":""}</div></div>`:""}</section>`;
+  });
+
+  html += `<section data-sec="tr">
+    <div class="card" id="lock" style="scroll-margin-top:72px"><h3>🔐 訂位代號</h3>
+      <div id="lock-form">
+        <form><input type="password" id="pass" placeholder="輸入密語" autocomplete="current-password" enterkeyhint="go"><button class="btn" type="submit">解鎖</button></form>
+        <div id="lock-err"></div>
+        <div class="note">代號加密存放在網頁裡，沒有密語看不到。解鎖後會記在這支手機，之後不用再輸入。</div>
+      </div>
+      <div id="lock-open" hidden><div id="lock-items" class="kv"></div><div class="row"><button class="btn" id="lock-btn">🔒 鎖上並忘記密語</button></div></div>
+    </div>
+    <h2>🚆 城際火車</h2>${TRIP.trains.map(trainCard).join("")}
+    <h2>🚇 三城上車方式比較</h2>
+    <div class="card"><table class="compare">
+      <tr><th></th><th>App</th><th>上車動作</th><th>罰款</th></tr>
+      <tr><td><span class="tag vie">維也納</span></td><td>WienMobil</td><td>直接上車</td><td>€135</td></tr>
+      <tr><td><span class="tag bud">布達佩斯</span></td><td>BudapestGO</td><td>地鐵／公車前門按 Boarding</td><td>15,000 Ft</td></tr>
+      <tr><td><span class="tag prg">布拉格</span></td><td>PID Lítačka</td><td>上車前先啟用、等倒數</td><td>2,000 CZK</td></tr>
+    </table>
+    <div class="note">三城都沒閘門、都是榮譽制但查票勤。Klook／KKday 的 City Card 是觀光套票，光交通不划算，純票都在官方 App 買。</div></div>
+    ${TRIP.cities.map(transportCard).join("")}</section>`;
+
+  html += `<section data-sec="fx"><h2>💱 匯率換算</h2>
+    ${RATES ? `<div class="card">
+      <div class="seg" id="fx-cur">${FX.map(f=>`<button data-cur="${f.k}">${f.sym} ${f.name}</button>`).join("")}</div>
+      <input id="fx-amt" type="text" inputmode="decimal" placeholder="輸入金額" autocomplete="off">
+      <div id="fx-out"></div></div>
+    <div class="card"><h3 id="fx-tbl-h"></h3><table class="compare" id="fx-tbl"></table></div>
+    <div class="note">匯率是 ${esc(new Date(RATES.at).toLocaleDateString("zh-TW"))} 的市場中間價，發佈網站時更新一次，離線也能用。刷卡還會加上銀行的海外手續費（多數約 1.5%）；刷卡機問要用哪種貨幣時，選<b>當地貨幣</b>（€／Ft／Kč），不要選台幣。</div>`
+    : `<div class="card"><div class="note">這一版沒有匯率資料（本機預覽或發佈時抓不到）。</div></div>`}
+    <h2>💵 現金要帶多少</h2>
+    <div class="card"><div style="font-size:14px">三國幾乎都能刷卡（市集攤位、地鐵也多半可以），現金主要是零錢和備用。<b>兩人合計大約帶 €300</b>，平常用的錢在台灣換，福林和克朗到了再領一點。</div>
+      <table class="compare" style="margin-top:10px"><tr><th>國家</th><th>兩人合計</th><th>怎麼拿</th></tr>
+      ${[["vie","€100～150","在台灣先換好",["EUR",100,150]],["bud","15,000～20,000 Ft","到了用銀行提款機領",["HUF",15000,20000]],["prg","1,000～1,500 Kč","到了用銀行提款機領",["CZK",1000,1500]],["","備用 €100～150","台灣換歐元，另外分開放",["EUR",100,150]]]
+        .map(([c,amt,how,[k,lo,hi]])=>`<tr><td>${c?`<span class="tag ${c}">${TRIP.cities.find(x=>x.id===c).name}</span>`:"🛟"}</td><td><b>${amt}</b>${RATES?`<small style="display:block;color:var(--muted)">約 NT$ ${(Math.round(lo*RATES[k]/100)*100).toLocaleString("en")}～${(Math.round(hi*RATES[k]/100)*100).toLocaleString("en")}</small>`:""}</td><td>${how}</td></tr>`).join("")}
+      </table></div>
+    <div class="card"><h3>現金會用在哪</h3><ul class="rules" style="padding-left:20px;margin:0">
+      <li><b>公廁</b>（最常要現金、常只收零錢）：維也納 €0.5～1、布達佩斯 200～400 Ft、布拉格約 20 Kč</li>
+      <li><b>市集小攤</b>：大多能刷，少數只收現金；維也納熱紅酒杯有押金，退杯多半退現金</li>
+      <li><b>小費</b>：奧地利湊整或 5～10%、捷克約 10%，通常可以加在刷卡金額裡。<b>匈牙利帳單常已含 12～15% 服務費（szervizdíj），不用再給</b></li>
+    </ul></div>
+    <h2>🏧 提款與刷卡</h2>
+    <div class="card"><h3>💳 我們的卡怎麼用</h3>
+      <table class="compare"><tr><th>用途</th><th>用哪張</th></tr>
+      <tr><td style="white-space:nowrap"><b>領現金</b></td><td>永豐、台新的 <b>VISA 金融卡</b>：一張主力、一張備用，兩人分開放</td></tr>
+      <tr><td style="white-space:nowrap"><b>刷卡消費</b></td><td>信用卡（永豐 SPORT、台新 @GoGo、中信 LINE Pay），盡量綁 Apple Pay</td></tr>
+      <tr><td style="white-space:nowrap"><b>不要做</b></td><td>用信用卡在提款機領錢（預借現金，手續費高、當天起算利息）</td></tr></table>
+      <div class="note">VISA 金融卡走 Visa 的 <b>Plus</b> 網路，卡上沒印 Plus 也能領；提款機上有 <b>VISA</b> 或 <b>Plus</b> 標誌就能用。金融卡刷卡會直接從帳戶扣，帳戶留夠旅費就好，被盜刷時信用卡比較好爭議退款。</div></div>
+    <div class="card"><h3>出發前（兩張金融卡都要打客服確認）</h3><ul class="rules" style="padding-left:20px;margin:0">
+      <li>說要去<b>奧地利、匈牙利、捷克（12/21～1/4）</b>：國外提款<b>開通了嗎</b>？順便登記出國日期，減少被鎖卡</li>
+      <li>國外提款密碼是幾位數？歐洲很多機台只吃 <b>4 位數</b></li>
+      <li>每領一次手續費多少、每天最多領多少？比較便宜的當主力</li>
+      <li>抄下卡片背面的客服電話，被風控鎖卡時打</li>
+    </ul></div>
+    <div class="card"><h3>用哪台提款機</h3>
+      <table class="compare"><tr><th>✅ 用銀行的</th><th>❌ 避開</th></tr>
+      <tr><td>布達佩斯：OTP、K&amp;H、Erste<br>布拉格：Česká spořitelna、ČSOB、KB<br>維也納：Erste、Bank Austria、Raiffeisen</td>
+      <td><b>Euronet</b>（藍黃招牌）、Cashzone、Travelex、YourCash，以及紀念品店、換匯店裡的機台</td></tr></table>
+      <div class="note">最好白天、在銀行門口或分行裡領，萬一吃卡可以進去找人。</div></div>
+    <div class="card warn"><h3>⚠️ 提款步驟（和台灣不一樣的地方）</h3><ol style="padding-left:20px;margin:0;font-size:14px">
+      <li>選 English</li>
+      <li>問帳戶類型時選 <b>Savings</b>，失敗再試 Checking／Current</li>
+      <li>選 Other amount，輸入 <b>19,000 Ft</b>、<b>1,900 Kč</b> 這種金額，避免整張 20,000 Ft、2,000 Kč 大鈔，小攤和公廁很難找</li>
+      <li>畫面出現 Operator fee／ATM fee 太貴就取消，換一台</li>
+      <li><b>出現「convert … charged TWD」一律選 Decline／Without conversion</b>，同意的按鈕常是綠色大按鈕，別按</li>
+      <li>通常先退卡再出鈔，<b>卡和錢都要拿</b>，錢放太久會被收回</li>
+      <li>輸密碼用手遮住，不要讓陌生人「幫忙」</li>
+    </ol></div>
+    <div class="card"><h3>刷卡</h3><ul class="rules" style="padding-left:20px;margin:0">
+      <li>刷卡機問 EUR／Ft／Kč 還是 TWD：<b>一律選當地貨幣</b>，選台幣會貴 5～10%</li>
+      <li>跳出小費畫面可以選 0 或 No tip；匈牙利帳單已含服務費就不用再給</li>
+      <li><b>盡量用 Apple Pay</b>：台灣信用卡多半沒有密碼，遇到要「晶片＋密碼」的機台可能刷不過，Apple Pay 通常就沒這問題</li>
+      <li>布拉格老城換匯店不要去，標「0% 手續費」但匯率很差；最後一兩天把福林、克朗花完</li>
+    </ul></div>
+    <div class="note"><b>一句話：</b>用銀行提款機、看到 TWD 就拒絕、領 19,000 Ft／1,900 Kč 這種金額、付款盡量用 Apple Pay。</div>
+  </section>`;
+
+  html += `<section data-sec="todo"><h2>✅ 預訂與出發前待辦</h2>
+    <div class="card"><ul class="chk">${TRIP.todos.map(t=>`<li data-id="${t.id}"><input type="checkbox" id="c-${t.id}"><label for="c-${t.id}"><span>${t.t}</span></label></li>`).join("")}</ul>
+    <div class="row"><button class="btn" id="todo-share">🔗 傳勾選狀態給對方</button><button class="btn" id="todo-reset">↺ 重設</button></div>
+    <div class="note">勾選只存在這支手機。要同步給對方：按「傳勾選狀態」把連結傳過去，對方打開後確認，就會變成跟你一樣。</div></div>
+    <h2 id="pack" style="scroll-margin-top:72px">🧳 打包清單</h2>
+    <div class="card">${TRIP.packing.map(g=>`<div class="pack-g">${g.g}</div><ul class="chk">${g.items.map(([id,t])=>`<li><input type="checkbox" id="p-${id}"><label for="p-${id}"><span>${t}</span></label></li>`).join("")}</ul>`).join("")}
+    <div class="row"><button class="btn" id="pack-share">🔗 傳勾選狀態給對方</button><button class="btn" id="pack-reset">↺ 重設</button></div>
+    <div class="note">兩個人各自打包的話，各勾各的就好；要一起確認再用「傳勾選狀態」。</div></div></section>`;
+
+  const S=TRIP.sos, todayCity = todays.length ? todays[todays.length-1].c.id : null;
+  const telBtn = (n,label) => `<a class="btn" href="${telHref(n)}">📞 ${label}</a>`;
+  html += `<section data-sec="sos"><h2>🆘 緊急資訊</h2>
+    <div class="card warn" style="border-width:2px"><h3>歐盟通用緊急電話（警察／救護車／消防）</h3>
+      <div class="row">${telBtn(S.eu, S.eu)}</div>
+      <div class="note">三國都通，可以說英語。</div></div>
+    ${S.countries.map(k=>`<div class="card" style="border-left:5px solid ${COLOR[k.city]}">
+      <h3><span class="tag ${k.city}">${k.name}</span>${k.city===todayCity?"（你們現在在這）":""}</h3>
+      <div class="row">${telBtn(k.police,"警察 "+k.police)}${telBtn(k.ambulance,"救護車 "+k.ambulance)}</div>
+      <div style="margin-top:12px"><b>${k.office}</b></div>
+      <div class="kv" style="margin-top:4px"><b>急難 24 小時</b><span>${k.emergency}</span><b>上班時間</b><span>${k.phone}</span><b>地址</b><span>${k.addr}</span></div>
+      <div class="row">${telBtn(k.emergency,"急難專線")}<span class="maps" style="margin:0"><a href="${map(k.addr)}" target="_blank" rel="noopener">📍 地圖</a></span>${copyBtn(k.addr)}</div>
+      <div class="note">護照遺失、被搶、重大意外打急難專線；一般領務請上班時間打總機。</div></div>`).join("")}
+    <div class="card"><h3>聯絡不到代表處時</h3>
+      <div style="font-size:14px">${S.mofa.label}：${S.mofa.tel}</div>
+      <div class="row">${telBtn(S.mofa.tel,"外交部")}</div>
+      <div class="note">外交部的免付費專線 800-0885-0885 不適用奧地利、匈牙利、捷克，要撥上面這支。</div></div>
+    <div class="card"><h3>附近的醫院／藥局</h3>
+      <div class="row maps" style="margin-top:0"><a href="${map("hospital")}" target="_blank" rel="noopener">🏥 附近醫院</a><a href="${map("pharmacy")}" target="_blank" rel="noopener">💊 附近藥局</a></div>
+      <div class="note">用 Google Maps 依目前位置搜尋，要有網路。藥局：奧地利 Apotheke、匈牙利 Gyógyszertár、捷克 Lékárna。</div></div>
+    <h2>🛬 回台灣入境注意</h2>
+    <div class="card warn"><ul class="rules" style="padding-left:20px;margin:0">
+      <li><b>豬肉製品一律不能帶</b>：聖誕市集香腸、火腿、匈牙利薩拉米（例如 Pick）都算，真空包、罐頭也一樣。因為非洲豬瘟，<b>第一次就罰 20 萬元</b>。紅椒粉、巧克力、酒沒問題</li>
+      <li><b>免稅額每人 NT$2 萬</b>（菸酒另計）。精品超過要走<b>紅線申報</b>補稅，沒申報被查到會被罰；收據、退稅單都留著</li>
+      <li>在維也納買的精品要退稅：在<b>布拉格機場</b>托運行李前先辦（離開歐盟的最後一站），1/3 要早點出發</li>
+    </ul></div>
+    <h2>🧭 旅途小提醒</h2>
+    <div class="card"><ul class="rules" style="padding-left:20px;margin:0">
+      <li><b>計程車用 Bolt 或 Uber 叫</b>，布達佩斯、布拉格不要路邊招車；也不要跟路上的人換錢（常是假鈔或停用的舊鈔）</li>
+      <li>布達佩斯 Váci utca：菜單沒標價、路邊拉客的餐廳不要進，吃行程裡挑好的店</li>
+      <li>三國<b>自來水都能直接喝</b>；餐廳的水通常要錢，可以說要 tap water</li>
+      <li>行動電源只能放隨身行李，<b>機上不能使用、充電</b>，長途飛行前先把手機充飽</li>
+      <li>歐洲比台灣<b>慢 7 小時</b>；12/22 落地後撐到晚上再睡，時差調最快。1/4 05:25 回到台灣，當天要上班的話有心理準備</li>
+      <li>兩支手機的資料要一樣：網站、密語、行事曆、交通票、火車票，一支掉了或沒電，另一支要什麼都看得到</li>
+    </ul></div>
+    <div class="note">旅平險、信用卡掛失電話可以加進「交通」頁的加密區，告訴 Leo 或改 secrets.json。</div>
+  </section>`;
+
+  $("#main").innerHTML = html;
+
+  // 複製按鈕
+  bindCopy();
+  // 一覽表整列可點
+  document.querySelectorAll("tr[data-href]").forEach(tr=>tr.onclick=()=>{ location.hash=tr.dataset.href; });
+
+  // 勾選清單（待辦、打包）：存在手機，可用連結 #todo:id1,id2 / #pack:id1,id2 傳給對方
+  const checklist = (key, prefix, list, shareId, resetId, title, hashName) => {
+    const load = () => JSON.parse(localStorage.getItem(key)||"{}");
+    const paint = () => { const saved=load(); list.forEach(t=>{ const box=$("#"+prefix+t.id); box.checked = t.id in saved ? saved[t.id] : !!t.done; box.closest("li").classList.toggle("done", box.checked); }); };
+    list.forEach(t=>{ $("#"+prefix+t.id).onchange=e=>{ const saved=load(); saved[t.id]=e.target.checked; localStorage.setItem(key,JSON.stringify(saved)); paint(); }; });
+    paint();
+    $(resetId).onclick=()=>{ if(confirm(`重設${title}勾選？（只影響這支手機）`)){ localStorage.removeItem(key); paint(); toast("已重設"); } };
+    $(shareId).onclick=async()=>{
+      const done=list.filter(t=>$("#"+prefix+t.id).checked).map(t=>t.id).join(",");
+      const url=location.origin+location.pathname+"#"+hashName+":"+(done||"-");
+      if(navigator.share){ try{ await navigator.share({title:`行程${title}勾選狀態`, url}); return; }catch(e){ if(e.name==="AbortError") return; } }
+      copyText(url);
+    };
+    const apply = ids => { const saved={}; list.forEach(t=>saved[t.id]=ids.includes(t.id)); localStorage.setItem(key,JSON.stringify(saved)); paint(); };
+    return {apply, title};
+  };
+  const LISTS = {
+    todo: checklist("trip-todos","c-",TRIP.todos,"#todo-share","#todo-reset","待辦","todo"),
+    pack: checklist("trip-pack","p-",TRIP.packing.flatMap(g=>g.items.map(([id,t])=>({id,t}))),"#pack-share","#pack-reset","打包","pack"),
+  };
+
+  // 常用語發音
+  document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{ const [cid,i]=b.dataset.say.split(":"), c=TRIP.cities.find(x=>x.id===cid); say(c.phrases[i][1], c.lang); });
+
+  // 匯率換算
+  if(RATES){
+    const rate = k => k==="TWD" ? 1 : RATES[k];  // 1 單位＝多少台幣
+    const num = (v,dp) => v.toLocaleString("zh-TW",{minimumFractionDigits:0,maximumFractionDigits:dp});
+    const def = (FX.find(f=>f.city===todayCity)||{}).k;
+    let cur = localStorage.getItem("trip-fx") || def || "EUR";
+    const paintFx = () => {
+      const f=FX.find(x=>x.k===cur);
+      document.querySelectorAll("#fx-cur button").forEach(b=>b.classList.toggle("on", b.dataset.cur===cur));
+      $("#fx-amt").placeholder=`輸入${f.name}金額（${f.sym}）`;
+      const v=parseFloat($("#fx-amt").value.replace(/[,，\s]/g,""));
+      const others=FX.filter(x=>x.k!==cur), twd=v*rate(cur);
+      $("#fx-out").innerHTML = isFinite(v) && v>0
+        ? (cur==="TWD" ? `<div class="others">${others.map(x=>`${x.sym} <b style="color:var(--ink);font-size:20px">${num(twd/rate(x.k),x.dp)}</b>`).join("　")}</div>`
+          : `<div class="big">≈ NT$ ${num(twd,0)}</div><div class="others">${others.filter(x=>x.k!=="TWD").map(x=>`${x.sym} ${num(twd/rate(x.k),x.dp)}`).join("　")}</div>`)
+        : `<div class="others">1 ${f.sym} ≈ ${cur==="TWD" ? others.filter(x=>x.k!=="TWD").map(x=>`${x.sym} ${num(1/rate(x.k),x.k==="EUR"?4:2)}`).join("、") : "NT$ "+num(rate(cur), rate(cur)<1?3:2)}</div>`;
+      const show = cur==="TWD" ? FX.find(x=>x.city===todayCity)||FX[0] : f;
+      $("#fx-tbl-h").textContent = cur==="TWD" ? `常見台幣金額 → ${show.name}` : `常見${f.name}金額 → 台幣`;
+      $("#fx-tbl").innerHTML = (cur==="TWD"
+        ? f.quick.map(q=>`<tr><td class="num">NT$ ${num(q,0)}</td><td class="num">${show.sym} ${num(q/rate(show.k),show.dp)}</td></tr>`)
+        : f.quick.map(q=>`<tr><td class="num">${f.sym} ${num(q,0)}</td><td class="num">NT$ ${num(q*rate(cur),0)}</td></tr>`)).join("");
+    };
+    document.querySelectorAll("#fx-cur button").forEach(b=>b.onclick=()=>{ cur=b.dataset.cur; localStorage.setItem("trip-fx",cur); paintFx(); $("#fx-amt").focus(); });
+    $("#fx-amt").oninput=paintFx;
+    paintFx();
+  }
+
+  // 密語解鎖
+  const PASS_KEY="trip-pass";
+  const fillSecrets = data => {
+    const valHtml = v => `<span class="secret-val"><span class="mono">${esc(v)}</span>${copyBtn(v,"📋 複製")}</span>`;
+    document.querySelectorAll("[data-secret]").forEach(el=>{ const v=data.trains&&data.trains[el.dataset.secret]; if(v) el.innerHTML=valHtml(v); });
+    const rows=[...Object.entries(data.trains||{}).map(([k,v])=>[k,v]), ...(data.items||[]).map(x=>[x.label,x.value])];
+    $("#lock-items").innerHTML = rows.map(([k,v])=>`<b>${esc(k)}</b><span>${valHtml(v)}</span>`).join("");
+    document.querySelectorAll("#main [data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy));
+    $("#lock-form").hidden=true; $("#lock-open").hidden=false;
+  };
+  const unseal = async pass => {
+    const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)), te=new TextEncoder();
+    const base=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SEALED.salt),iterations:SEALED.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(SEALED.iv)},key,b64(SEALED.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  };
+  if(!SEALED || !window.crypto || !crypto.subtle){
+    $("#lock-form").innerHTML=`<div class="note">${SEALED?"這個瀏覽器不支援解密，請用 Safari 或 Chrome 開 https 網址。":"本機預覽沒有加密資料，發佈後的網站才有。"}</div>`;
+  } else {
+    $("#lock form").onsubmit = async e => {
+      e.preventDefault(); const pass=$("#pass").value.trim(); if(!pass) return;
+      $("#lock-err").textContent="解鎖中…";
+      try{ const data=await unseal(pass); localStorage.setItem(PASS_KEY,pass); $("#lock-err").textContent=""; fillSecrets(data); toast("已解鎖"); }
+      catch(err){ $("#lock-err").textContent="密語不對，再試一次"; }
+    };
+    $("#lock-btn").onclick=()=>{ localStorage.removeItem(PASS_KEY); location.reload(); };
+    const savedPass=localStorage.getItem(PASS_KEY);
+    if(savedPass) unseal(savedPass).then(fillSecrets).catch(()=>localStorage.removeItem(PASS_KEY));
+  }
+
+  // 分頁＋網址錨點：#vie、#bud-2026-12-27、#todo:id1,id2
+  const show = id => {
+    document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.dataset.sec===id));
+    document.querySelectorAll("nav button[data-tab]").forEach(b=>b.classList.toggle("on", b.dataset.tab===id));
+    localStorage.setItem("trip-tab", id);
+  };
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const lm = h.match(/^(todo|pack):(.*)$/);
+    if(lm){
+      const L=LISTS[lm[1]], ids = lm[2]==="-" ? [] : lm[2].split(",");
+      if(confirm(`要把${L.title}勾選改成對方傳來的狀態嗎？`)){ L.apply(ids); toast("已套用"); }
+      history.replaceState(null,"","#"+(lm[1]==="pack"?"pack":"todo")); show("todo");
+      if(lm[1]==="pack") requestAnimationFrame(()=>$("#pack").scrollIntoView({block:"start"}));
+      return true;
+    }
+    if(h==="pack"){ show("todo"); requestAnimationFrame(()=>$("#pack").scrollIntoView({block:"start"})); return true; }
+    const m = h.match(/^(vie|bud|prg)-(\d{4}-\d{2}-\d{2})$/);
+    if(m){ show(m[1]); const el=document.getElementById("d-"+h); if(el) requestAnimationFrame(()=>el.scrollIntoView({block:"start"})); return true; }
+    if(h==="tr-lock"){ show("tr"); requestAnimationFrame(()=>$("#lock").scrollIntoView({block:"start"})); setTimeout(()=>{ const i=$("#pass"); if(i && !$("#lock-form").hidden) i.focus(); },50); return true; }
+    if(tabs.some(([id])=>id===h)){ show(h); window.scrollTo(0,0); return true; }
+    return false;
+  };
+  document.querySelectorAll("nav button[data-tab]").forEach(b=>b.onclick=()=>{ location.hash=b.dataset.tab; });
+  const tb=$("nav button[data-today]");
+  if(tb) tb.onclick=()=>{ if(location.hash==="#"+todayKey) route(); else location.hash=todayKey; };
+  window.addEventListener("hashchange", route);
+
+  paintWx(); loadWx();
+  window.addEventListener("online", loadWx);
+
+  if(!route()){
+    if(todayKey) history.replaceState(null,"","#"+todayKey), route();
+    else show(localStorage.getItem("trip-tab")||"home");
+  }
+}
+render();
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
