@@ -131,19 +131,19 @@
 
 <script>
 // 加密的訂位代號：publish.sh 會用 tools/seal.mjs 換成密文，原始資料在本機 secrets.json
-const SEALED = {"v":1,"iter":600000,"salt":"aPa4CnaZpWVR8zgSIKGCmA==","iv":"ZYImWAUCdM3YjA0+","ct":"B17FN3IU7fBdq2tcC87Z6VvhCH60H0XrWWfpNNIqNWpST6L7DakH6Jg2DiE1Mn16jALZR6I3ONdyiOkF8tlYjRB7/daUc5tmDP9CaDbf8ugT/UEa6OFX/IfMObcNlAsTRcDGUFZHpTo="};
+const SEALED = {"v":1,"iter":600000,"salt":"jjIZLSRo8d4vhsgYExLO4w==","iv":"C+qgD+WPxCi2gzQK","ct":"OXR0z0IkpDdNSsYcwL1AMDeLNHkvVrkB9cs8uQrrer4sjpgGaRnkpkOjhknPRM29bnUUGUks86fN3FfZbtpcly6WH4OBUhjPwXygO61rHEHYA7HZkbeL3qCfDCwJy6alDl57R5BswOc="};
 // 匯率（1 單位外幣＝多少台幣）：publish.sh 用 tools/rates.mjs 在發佈時寫入
 const RATES = {"EUR":35.348965,"HUF":0.09667355218563656,"CZK":1.4429918853312418,"at":"Sat, 19 Dec 2026 00:02:31 +0000"};
 
 const TRIP = {
   flights: [
-    {label:"去程", from:"桃園 T1", to:"維也納 VIE", dep:"12/21 23:35", arr:"12/22 06:50"},
-    {label:"回程", from:"布拉格 PRG（哈維爾）", to:"桃園", dep:"1/3 10:30", arr:"1/4 05:25"},
+    {label:"去程 CI63", from:"桃園 T1", to:"維也納 VIE T3", dep:"12/21 23:35", arr:"12/22 06:50"},
+    {label:"回程 CI68", from:"布拉格 PRG T1（哈維爾）", to:"桃園 T1", dep:"1/3 10:30", arr:"1/4 05:25"},
   ],
   cities: [
     {
       id:"vie", name:"維也納", flag:"🇦🇹", range:"12/22 – 12/26",
-      hotel:{name:"Habyt Vienna", addr:"Bruno-Marek-Allee 26, 1020 Wien, Austria"},
+      hotel:{name:"Habyt Vienna", addr:"Bruno-Marek-Allee 26, 1020 Wien, Austria", time:"入住 15:00–23:30｜退房 11:00 前｜12/22 清晨可免費寄放行李在櫃檯"},
       food:[
         ["Zum Weissen Rauchfangkehrer","老城傳統菜","Zum Weissen Rauchfangkehrer, Wien"],
         ["Meissl & Schadn","炸豬排 €30.90","Meissl & Schadn, Wien"],
@@ -164,11 +164,11 @@ const TRIP = {
           ["電車 D","美景宮 Belvedere"],
           ["1 / 2 / D / 71","Ring 環城繞老城"],
         ],
-        extra:"機場 → 飯店：訂房附機場接送（Booking）。<br>買票路徑：Products → 7/31 Days Digital VIENNA → 選 <b>7 Days</b>（不要 31 天 €65.20、不要 City Card）。出發前確認 My tickets 顯示 7 Days VIENNA。",
+        extra:"機場 → 飯店：Habyt 附的 Booking 免費機場計程車已定案：12/22 06:50 VIE 入境大廳，司機舉名牌，免費大型車（7 座位／7 件行李），追蹤 CI63、降落後等 45 分鐘；<b>免費取消到維也納時間 12/22 03:50</b>。<br>買票路徑：Products → 7/31 Days Digital VIENNA → 選 <b>7 Days</b>（不要 31 天 €65.20、不要 City Card）。出發前確認 My tickets 顯示 7 Days VIENNA。",
       },
       days:[
-        {d:"2026-12-22", w:"二", title:"抵達日：老城精品＋市集點燈", alerts:["🍽️ 晚餐 Figlmüller 建議訂位"], items:[
-          ["06:50","抵達維也納","機場接送 → Habyt 放行李、小睡梳洗"],
+        {d:"2026-12-22", w:"二", title:"抵達日：老城精品＋市集點燈", alerts:["🛏️ Habyt 15:00 才能入住，行李先免費寄放櫃檯（不能先睡）", "🍽️ 晚餐 Figlmüller 建議訂位"], items:[
+          ["06:50","抵達維也納","免費計程車 → Habyt 櫃檯免費寄放行李，梳洗後直接進市區；15:00 後再回來入住"],
           ["11:30","Café Demel 早午餐","皇室甜點與熱飲"],
           ["13:00–16:00","史蒂芬大教堂＋精品黃金區","Graben、Kohlmarkt、Goldenes Quartier"],
           ["16:00–18:30","天黑點燈連發","Am Hof 市集 → Freyung 老維也納市集 → 市政廳廣場聖誕市集"],
@@ -181,27 +181,27 @@ const TRIP = {
           ["16:30–18:00","瑪麗亞特蕾莎廣場 → 國家歌劇院夜景","對街巨型紅色蝴蝶結"],
           ["19:00","Café Sacher 晚餐","沙河蛋糕（需官網訂位）"],
         ]},
-        {d:"2026-12-24", w:"四", title:"平安夜：咖啡館＋熊布朗宮＋大餐", alerts:["⏰ 熊布朗宮 13:45 後入場失效", "🛍️ 商店 13:00 起關門，伴手禮中午前買", "🍽️ 18:00 後餐廳幾乎全滿"], items:[
-          ["10:30","霍夫堡外觀＋Café Central 早餐","Café Central／Landtmann 尚未訂位；商店 13:00–14:00 關門，伴手禮中午前買齊"],
+        {d:"2026-12-24", w:"四", title:"平安夜：咖啡館＋熊布朗宮＋大餐", alerts:["⏰ 熊布朗宮 13:45 後入場失效", "☕ Café Central 只能現場排隊，12:30 前離開", "🛍️ 商店 13:00 起關門，伴手禮中午前買", "🍽️ 18:00 後餐廳幾乎全滿"], items:[
+          ["10:30","霍夫堡外觀＋Café Central 早餐","Café Central 12/10 重新開幕，12 月線上不能訂位，只能現場排隊（備案 Landtmann／Demel）；12:30 前要離開，不要影響 13:30 熊布朗宮入場。平安夜超市約 13:00 關門，漏買的中午前買齊"],
           ["13:30","熊布朗宮 Grand Tour ✅","U4 直達；入場 13:30–13:45，遲到票失效；市集營業到約 16:00"],
           ["16:30","平安夜晚餐：Salm Bräu 啤酒館","暫定、未訂位。16:30 入座可用到 18:30；主菜 €10.90–22.50，雙人豬肋排 €49.90，官網訂位不用預付"],
         ], note:"⚠️ 12/24 18:00 後各家幾乎全滿（Franny's、Wiener Wirtschaft、LENZ、Bouvier、Kornat、Krah Krah 已查已滿）。正式一點的備案：The Guesthouse 聖誕菜單 €175.20/人，電話 +43 1 512 13 20。"},
-        {d:"2026-12-25", w:"五", title:"聖誕節慢活：百水公寓＋市集二刷", alerts:["🛍️ 聖誕節：多數商店公休", "🍽️ Krah Krah 還沒訂位", "🧺 Habyt 有洗衣房：晚上整理行李時可以洗一輪"], items:[
+        {d:"2026-12-25", w:"五", title:"聖誕節慢活：百水公寓＋市集二刷", alerts:["🛍️ 聖誕節：多數商店公休", "🥤 市集熱飲杯 €5 押金", "🍽️ Krah Krah 還沒訂位", "🧺 Habyt 有洗衣房：晚上整理行李時可以洗一輪"], items:[
           ["10:30","百水公寓＋百水藝術村","離住宿很近，散步過去"],
           ["12:30","聖誕節午餐","市集小吃或咖啡館輕食即可"],
-          ["15:00–18:30","市集二刷＋咖啡館","史蒂芬廣場、市政廳、熊布朗宮、美景宮市集都有開"],
+          ["15:00–18:30","市集二刷＋咖啡館","史蒂芬廣場（11:00–19:00）、市政廳廣場（10:00–22:00）、熊布朗宮、美景宮市集都有開；Am Hof、Freyung、Karlsplatz、Spittelberg 12/23 已結束。熱飲杯有 €5 押金，退杯拿回，或留著當紀念"],
           ["19:00","聖誕節晚餐：Krah Krah 啤酒小館","暫定、未訂位。17:45–21:30 每 15 分可訂，平價至中等，不用預付"],
-          ["晚上","回住宿整理行李","隔天 11:40 火車"],
+          ["晚上","回住宿整理行李","隔天 11:40 火車；Habyt 11:00 前退房，10:30 出門去 Wien Hbf"],
         ], note:"備案：Hotel Stefanie 正式自助 €99/人含鋼琴演奏，線上訂不到，電話 +43 1 211 50 423。空位是 12/11 查的，決定後盡快訂。"},
         {d:"2026-12-26", w:"六", title:"移動日 → 布達佩斯", alerts:["🚆 11:40 發車，提早 30 分到月台"], items:[
-          ["上午","退房 → Wien Hbf","U1 到 Hauptbahnhof，提早 30 分到月台"],
+          ["10:30","退房 → Wien Hbf","Habyt 11:00 前退房；U1 到 Hauptbahnhof，提早 30 分到月台"],
           ["11:40 → 14:35","🚆 ÖBB RJX 61","Wagen 22 · Fenster 31 / 32"],
         ], move:true},
       ],
     },
     {
       id:"bud", name:"布達佩斯", flag:"🇭🇺", range:"12/26 – 12/29",
-      hotel:{name:"Marone Suites Budapest", addr:"Horváth Mihály tér 15, 1082 Budapest, Hungary"},
+      hotel:{name:"Marone Suites Budapest", addr:"Horváth Mihály tér 15, 1082 Budapest, Hungary", time:"入住 15:00｜退房 10:00 前（12/29 火車 09:30，要提早退房）｜電話 +36 1 784 0404"},
       food:[
         ["Paprika Vendéglő","蘋果鵝肝、鵝腿、牛肉湯，排一晚晚餐","Paprika Vendéglő, Budapest"],
         ["Comme Chez Soi","位子少，先訂","Comme Chez Soi, Budapest"],
@@ -227,20 +227,20 @@ const TRIP = {
         extra:"Pay&GO：地鐵口刷卡買單程 500 Ft，只限 M1–M4 和 100E。<b>有 72 小時票就不要刷</b>。",
       },
       days:[
-        {arrive:true, d:"2026-12-26", w:"六", title:"抵達日：安頓＋多瑙河畔初體驗", alerts:["🎫 72 小時票 14:30 生效；進地鐵、公車前門要按 Boarding", "⚠️ Váci utca：菜單沒標價、路邊拉客的餐廳不要進"], items:[
+        {arrive:true, d:"2026-12-26", w:"六", title:"抵達日：安頓＋多瑙河畔初體驗", alerts:["🎫 72 小時票 14:30 生效；進地鐵、公車前門要按 Boarding", "⚠️ Váci utca：菜單沒標價、路邊拉客的餐廳不要進", "🎄 Vörösmarty 市集到 18:00、聖殿市集到 20:00；大型超市 12/27 才重開"], items:[
           ["14:35","抵達 Budapest-Keleti","M4 → Rákóczi tér，入住 Marone Suites"],
           ["15:30–17:30","鏈子橋＋多瑙河岸散步","16:00 左右天黑點燈"],
-          ["17:30–19:00","Váci utca 逛街",""],
-          ["19:30","晚餐","Hungarikum Bisztró／Gettó Gulyás（訂位）"],
+          ["17:30–19:00","Váci utca 逛街","順路去 Vörösmarty tér 聖誕市集（到 18:00，最好先去），或聖伊什特萬聖殿市集（到 20:00）"],
+          ["19:30","晚餐（未訂位）","Hungarikum Bisztró／Gettó Gulyás。12/26 是假期，大型超市關門、12/27 才重開，缺的東西隔天買"],
         ]},
-        {d:"2026-12-27", w:"日", title:"城堡山＋夜間遊船（核心重頭戲）", alerts:["🚢 18:00 遊船：確認已訂票、碼頭位置", "🌆 16:00 左右天黑"], items:[
+        {d:"2026-12-27", w:"日", title:"城堡山＋夜間遊船（核心重頭戲）", alerts:["🚢 18:00 遊船（Legenda, Dock 7）還沒訂票，先確認 18:00 場次有位", "🌆 16:00 左右天黑"], items:[
           ["10:40","布達城堡","公車 16 上山，觀景平台"],
           ["12:30","午餐","Ruszwurm Confectionery 百年甜點店"],
           ["14:00–16:30","馬加什教堂＋漁人堡","待到 16:00–16:30 看國會大廈亮燈"],
-          ["18:00","多瑙河夜間遊船","室內暖氣船，約 1 小時（需訂）"],
-          ["19:30","New York Café","建議官網訂位"],
+          ["18:00","多瑙河夜間遊船","Legenda 約 €25/人，Dock 7 出發，室內暖氣，約 1 小時含一杯飲料（尚未訂票；班次 15:40–21:00 每 20 分，18:00 場次座位未確認；訂票後可提前 24 小時 email 改班次）"],
+          ["19:30","New York Café","12/25–1/4 不接受訂位，現場候位，喝咖啡就好"],
         ]},
-        {d:"2026-12-28", w:"一", title:"國會大廈近距離巡禮＋精品慢活", alerts:["🧳 晚上整理行李：明早 08:30 前到 Nyugati"], items:[
+        {d:"2026-12-28", w:"一", title:"國會大廈近距離巡禮＋精品慢活", alerts:["⚠️ Menza 19:00 已滿（12/11 查），17:30 或 20:00 後有位", "🎄 Vörösmarty 手作攤今天最後一天", "🧳 晚上整理行李：明早 08:30 前到 Nyugati"], items:[
           ["10:30","國會大廈外觀＋多瑙河畔之鞋","M2 Kossuth tér"],
           ["12:30","午餐","國會大廈周邊或市中心"],
           ["14:30–17:30","安德拉什大街 → 英雄廣場","散步、逛精品店與特色咖啡館，走到英雄廣場看夜景"],
@@ -254,7 +254,7 @@ const TRIP = {
     },
     {
       id:"prg", name:"布拉格", flag:"🇨🇿", range:"12/29 – 1/3",
-      hotel:{name:"Airbnb", addr:"Ruská 225/4, 101 00 Praha 10-Vršovice, Czechia"},
+      hotel:{name:"Airbnb", addr:"Ruská 225/4, 101 00 Praha 10-Vršovice, Czechia", time:"入住 15:00 後（自助，密碼入住前幾天寄）｜退房 10:00 前｜房東 Romana"},
       food:[
         ["Ribs of Prague","豬腳＋肋排兩人約 1,596 CZK，排 1/2 最後一頓","Ribs of Prague"],
         ["Kantýna","牛肉韃靼、烤骨髓","Kantýna, Praha"],
@@ -284,18 +284,18 @@ const TRIP = {
         {d:"2026-12-30", w:"三", title:"城堡日：城堡＋小城＋查理大橋", alerts:["🎫 10:00 啟用 72 小時票", "⏰ 聖維特大教堂最後入場 15:40"], items:[
           ["10:00","啟用 72 小時票",""],
           ["10:30","布拉格城堡","聖維特大教堂（最後入場 15:40）、黃金巷、舊皇宮"],
-          ["13:30–15:00","小城區午餐、咖啡",""],
+          ["12:30–15:00","小城區午餐、咖啡","午餐候選（未訂位）：Pork's Mostecká（Mostecká 16，查理大橋小城端幾步路）。12:30–13:00 到，排超過 30 分鐘就放棄，不要卡住 15:30 查理大橋。豬腳 489 CZK、肋排 389 CZK，兩人約 875 CZK。吃了豬腳的話，1/2 Ribs of Prague 改點肋排或換 Kantýna"],
           ["15:30–17:30","查理大橋","天黑前河景"],
           ["18:00","瓦茨拉夫廣場市集","晚餐老城或新城"],
         ]},
-        {d:"2026-12-31", w:"四", title:"跨年夜：白天輕鬆、晚上倒數", alerts:["🍽️ 跨年晚餐要訂位", "👥 23:00 後老城廣場非常擠，沒有官方煙火"], items:[
+        {d:"2026-12-31", w:"四", title:"跨年夜：白天輕鬆、晚上倒數", alerts:["🍽️ 跨年晚餐要訂位", "👥 23:00 後老城廣場非常擠，沒有官方煙火；觀景橋 22:00 起封閉", "🚇 跨年夜地鐵延長到約凌晨 2 點，夜間電車照跑", "🎆 市中心私放煙火罰最高 100,000 CZK"], items:[
           ["10:30–13:00","佩特任山丘／萊特納公園","看全景"],
           ["13:00–16:00","回 Airbnb 休息換裝",""],
           ["16:00–18:30","瓦茨拉夫廣場市集","先吃點東西"],
-          ["19:00","跨年晚餐（需訂位）",""],
+          ["19:00","跨年晚餐（需訂位）","未訂位。候選：Ribs of Prague 共和廣場店（12/11 查 12/31 19:00 可訂）；1/1 大型商店關門，要買的 12/31 下午前買好"],
           ["23:00 前","老城廣場倒數","沒有官方煙火，23:00 後非常擠"],
         ]},
-        {d:"2027-01-01", w:"五", title:"元旦慢活日", alerts:["🛍️ 元旦：大型商店關門，餐廳可能縮短營業"], items:[
+        {d:"2027-01-01", w:"五", title:"元旦慢活日", alerts:["🛍️ 元旦：大型商店關門，餐廳可能縮短營業", "🥞 Eska 1/1 09:00 有開，可當早午餐"], items:[
           ["10:00","老城廣場市集","11:00 進老城政廳；大型商店關門"],
           ["14:00–17:00","伏爾塔瓦河岸／佩特任瞭望塔","或咖啡館坐一下午"],
           ["晚上","Vršovice 附近吃飯","營業時間可能縮短"],
@@ -323,18 +323,18 @@ const TRIP = {
   // 匯出到行事曆的提醒（tools/ics.mjs 會讀這裡產生 trip.ics；時間帶時區，alarms 是提前幾分鐘提醒）
   // 這份檔案是公開的：description 不要放訂位代號
   events:[
-    {id:"fly-out", start:"2026-12-21T23:35+08:00", end:"2026-12-22T06:50+01:00", title:"✈️ 去程：桃園 T1 → 維也納", loc:"Taoyuan International Airport Terminal 1", desc:"抵達後由訂房的機場接送到 Habyt Vienna", alarms:[180]},
+    {id:"fly-out", start:"2026-12-21T23:35+08:00", end:"2026-12-22T06:50+01:00", title:"✈️ CI63 去程：桃園 T1 → 維也納 T3", loc:"Taoyuan International Airport Terminal 1", desc:"抵達後搭 Booking 免費機場計程車到 Habyt Vienna（入境大廳司機舉名牌）", alarms:[180]},
     {id:"belvedere", start:"2026-12-23T10:30+01:00", end:"2026-12-23T12:00+01:00", title:"🎨 上美景宮入場（已訂 10:30）", loc:"Oberes Belvedere, Prinz-Eugen-Straße 27, 1030 Wien", desc:"克林姆《吻》在上美景宮", alarms:[60]},
     {id:"schonbrunn", start:"2026-12-24T13:30+01:00", end:"2026-12-24T14:30+01:00", title:"🏰 熊布朗宮 Grand Tour（13:30–13:45 入場）", loc:"Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien", desc:"遲到票失效！U4 Schönbrunn 站", alarms:[75,30]},
     {id:"salm", start:"2026-12-24T16:30+01:00", end:"2026-12-24T18:30+01:00", title:"🍺 平安夜晚餐 Salm Bräu（暫定）", loc:"Salm Bräu, Rennweg 8, 1030 Wien", desc:"確認是否已訂位；12/24 晚上多數餐廳打烊", alarms:[60]},
     {id:"krah", start:"2026-12-25T19:00+01:00", end:"2026-12-25T21:00+01:00", title:"🍺 聖誕節晚餐 Krah Krah（暫定）", loc:"Krah Krah, Rabensteig 8, 1010 Wien", desc:"確認是否已訂位", alarms:[60]},
     {id:"train-vie-bud", start:"2026-12-26T11:40+01:00", end:"2026-12-26T14:35+01:00", title:"🚆 ÖBB RJX 61 維也納 → 布達佩斯", loc:"Wien Hauptbahnhof", desc:"Wagen 22 · Fenster 31 / 32。訂位代號在網站「交通」頁輸入密語查看", alarms:[120,45]},
-    {id:"cruise", start:"2026-12-27T18:00+01:00", end:"2026-12-27T19:00+01:00", title:"🚢 多瑙河夜間遊船", loc:"Budapest, Danube", desc:"確認是否已訂票、碼頭位置", alarms:[60]},
+    {id:"cruise", start:"2026-12-27T18:00+01:00", end:"2026-12-27T19:00+01:00", title:"🚢 多瑙河夜間遊船", loc:"Budapest, Danube", desc:"Legenda 約 €25/人，Dock 7 出發；確認是否已訂票、18:00 場次有位", alarms:[60]},
     {id:"train-bud-prg", start:"2026-12-29T09:30+01:00", end:"2026-12-29T16:23+01:00", title:"🚆 ČD EC 278 布達佩斯 → 布拉格", loc:"Budapest-Nyugati pályaudvar", desc:"08:30 前到 Nyugati。車廂 371 · 座位 21 / 22", alarms:[150,75]},
     {id:"pid72", start:"2026-12-30T10:00+01:00", end:"2026-12-30T10:10+01:00", title:"🎫 PID Lítačka：啟用 72 小時票", loc:"", desc:"在車站先啟用，等倒數歸零再上車", alarms:[0]},
     {id:"pid24", start:"2027-01-02T10:00+01:00", end:"2027-01-02T10:10+01:00", title:"🎫 PID Lítačka：買 24 小時票（72 小時票到期）", loc:"", desc:"這張也含 1/3 去機場的無軌電車 59 + 地鐵 A", alarms:[0]},
     {id:"to-airport", start:"2027-01-03T07:00+01:00", end:"2027-01-03T08:00+01:00", title:"🚕 出發去布拉格機場", loc:"Václav Havel Airport Prague", desc:"Bolt / Uber 約 25–35 分鐘", alarms:[30]},
-    {id:"fly-back", start:"2027-01-03T10:30+01:00", end:"2027-01-04T05:25+08:00", title:"✈️ 回程：布拉格 → 台灣", loc:"Václav Havel Airport Prague", desc:"1/4 05:25 抵達台灣", alarms:[180]},
+    {id:"fly-back", start:"2027-01-03T10:30+01:00", end:"2027-01-04T05:25+08:00", title:"✈️ CI68 回程：布拉格 T1 → 台灣", loc:"Václav Havel Airport Prague", desc:"1/4 05:25 抵達台灣", alarms:[180]},
   ],
   // 緊急資訊：代表處電話來自各館處官網（roc-taiwan.org），2026-12-13 查
   sos:{
@@ -354,23 +354,29 @@ const TRIP = {
     {id:"schb", t:"12/24 13:30 熊布朗宮門票", done:true},
     {id:"xmas24", t:"12/24 16:30 Salm Bräu 訂位（第一順位，官網不用預付）"},
     {id:"xmas25", t:"12/25 19:00 Krah Krah 訂位（第一順位）"},
-    {id:"central", t:"12/24 Café Central 訂位（第一順位）"},
     {id:"sacher", t:"12/23 Café Sacher 訂位"},
-    {id:"boat", t:"12/27 18:00 多瑙河夜間遊船（必訂）"},
-    {id:"nyc", t:"New York Café 訂位"},
+    {id:"boat", t:"12/27 18:00 多瑙河夜間遊船（必訂；Legenda 約 €25/人、Dock 7，18:00 場次座位未確認）"},
     {id:"hung", t:"Hungarikum Bisztró 訂位"},
-    {id:"menza", t:"Menza 訂位"},
+    {id:"menza", t:"Menza 12/28 訂位（19:00 已滿，要 17:30 或 20:00 後）"},
     {id:"parl", t:"（選）國會大廈內部導覽門票"},
     {id:"nye", t:"12/31 布拉格跨年晚餐訂位"},
-    {id:"wien", t:"WienMobil 7 日票（兩人）"},
+    {id:"wien", t:"WienMobil 7 日票：Leo 已買，確認女友那張是否已買"},
     {id:"bkk", t:"BudapestGO 註冊＋72 小時票（兩人）"},
     {id:"pid", t:"下載 PID Lítačka"},
     {id:"print", t:"列印 ÖBB 火車票 PDF"},
-    {id:"airport", t:"決定 1/3 機場交通"},
-    {id:"ins2", t:"確認旅平險含海外突發疾病醫療；查機票是哪張卡刷的、有沒有附不便險"},
-    {id:"esim", t:"買歐洲多國 eSIM（兩支手機），在台灣先安裝好"},
+    {id:"airport", t:"決定 1/3 機場交通（建議叫車 Bolt／Uber，07:00–07:30 出發）"},
+    {id:"ins2", t:"旅平險：Leo 已買（安達申根，醫療 €33,661）；確認女友是否已買（要另外買，不能加保同一張）"},
+    {id:"inscert", t:"旅平險英文 Certificate 與申根醫療證明：存離線檔並印 1 份"},
+    {id:"esim", t:"eSIM 2 張已買；12/21 出發日再掃碼綁定，抵達後連線"},
     {id:"phones", t:"兩支手機都：網站加入主畫面並解鎖密語、加入行事曆、交通 App 登入買票"},
     {id:"printcd", t:"列印 ČD 火車票（12/29 布達佩斯 → 布拉格），兩支手機也各存一份"},
+    {id:"ci63", t:"CI63 網路報到（12/19 23:35 開放）：免費選標準座位，首選 47A/B（連號靠窗）"},
+    {id:"ci68", t:"CI68 網路報到：1/1 10:30（布拉格時間）開放，座位 48J／48K 已預選"},
+    {id:"taxi", t:"12/22 機場免費計程車已定案（€0）；免費取消到維也納時間 12/22 03:50", done:true},
+    {id:"maronein", t:"Marone 線上入住：收到飯店寄的連結後填好"},
+    {id:"romana", t:"回覆 Airbnb 房東 Romana 抵離時間；問有沒有洗衣機、1/3 07:00 早退房鑰匙怎麼處理"},
+    {id:"cash", t:"現金：€220 已備；到當地銀行 ATM 領 20,000 Ft、3,000 CZK（避開 Euronet、選當地貨幣結算）"},
+    {id:"passport", t:"兩人護照效期要在 2027/4/3 之後"},
     {id:"offline", t:"Google Maps 下載三城離線地圖；Google 翻譯下載德文、匈牙利文、捷克文"},
     {id:"iphone", t:"iPhone 開「尋找」和「失竊裝置保護」，出發前備份"},
     {id:"citytax", t:"看 Booking／Airbnb 確認信：觀光稅有沒有要到住宿現場付"},
@@ -419,7 +425,7 @@ const PLACES = {
   // 布達佩斯
   "抵達 Budapest-Keleti":[["Keleti 車站","Budapest-Keleti pályaudvar"],["Marone Suites","Horváth Mihály tér 15, 1082 Budapest"]],
   "鏈子橋＋多瑙河岸散步":[["鏈子橋","Széchenyi Chain Bridge, Budapest"]],
-  "Váci utca 逛街":[["Váci utca","Váci utca, Budapest"]],
+  "Váci utca 逛街":[["Váci utca","Váci utca, Budapest"],["Vörösmarty tér 市集","Vörösmarty tér Christmas Market, Budapest"],["聖殿市集","St. Stephen's Basilica Christmas Market, Budapest"]],
   "2026-12-26|晚餐":[["Hungarikum Bisztró","Hungarikum Bisztró, Budapest"],["Gettó Gulyás","Gettó Gulyás, Budapest","alt"]],
   "布達城堡":[["布達城堡","Buda Castle, Budapest"]],
   "2026-12-27|午餐":[["Ruszwurm","Ruszwurm Cukrászda, Budapest"]],
@@ -434,7 +440,7 @@ const PLACES = {
   "回 Airbnb 休息換裝":[["Airbnb","Ruská 225/4, 101 00 Praha 10-Vršovice"]],
   "老城廣場聖誕市集":[["老城廣場","Staroměstské náměstí, Praha"],["天文鐘","Prague Astronomical Clock"]],
   "布拉格城堡":[["布拉格城堡","Prague Castle"],["聖維特大教堂","St. Vitus Cathedral, Prague"],["黃金巷","Golden Lane, Prague"]],
-  "小城區午餐、咖啡":[["小城區","Malá Strana, Praha"]],
+  "小城區午餐、咖啡":[["小城區","Malá Strana, Praha"],["Pork's Mostecká","Pork's Mostecká, Mostecká 16, Praha 1"]],
   "查理大橋":[["查理大橋","Charles Bridge, Prague"]],
   "瓦茨拉夫廣場市集":[["瓦茨拉夫廣場","Václavské náměstí, Praha"]],
   "佩特任山丘／萊特納公園":[["佩特任瞭望塔","Petřín Lookout Tower, Prague"],["萊特納公園","Letná Park, Prague"]],
@@ -562,7 +568,7 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&l
 const copyBtn = (text,label="📋 複製地址") => `<button class="btn" data-copy="${esc(text)}">${label}</button>`;
 const hotelCard = (c,withTitle) => `<div class="card" style="border-left:5px solid ${COLOR[c.id]}">
   ${withTitle?`<h3>${c.flag} ${c.name} <small style="color:var(--muted);font-weight:400">${c.range}</small></h3>`:`<h3>🏨 住宿</h3>`}
-  <div><b>${c.hotel.name}</b></div><div style="font-size:14px;user-select:all">${c.hotel.addr}</div>
+  <div><b>${c.hotel.name}</b></div><div style="font-size:14px;user-select:all">${c.hotel.addr}</div>${c.hotel.time?`<div style="font-size:13px;color:var(--muted);margin-top:2px">${c.hotel.time}</div>`:""}
   <div class="row"><span class="maps" style="margin:0"><a href="${map(c.hotel.addr)}" target="_blank" rel="noopener">📍 地圖</a></span>${copyBtn(c.hotel.addr)}</div></div>`;
 
 const startMin = t => { const m=t.match(/(\d{1,2}):(\d{2})/); return m ? (+m[1])*60+(+m[2]) : null; };
@@ -630,6 +636,7 @@ function render(){
   let html = `<section data-sec="home">
     <h2>✈️ 航班</h2>
     ${TRIP.flights.map(f=>`<div class="card"><div class="kv"><b>${f.label}</b><span><b style="color:var(--ink)">${f.dep}</b> ${f.from} → <b style="color:var(--ink)">${f.arr}</b> ${f.to}</span></div></div>`).join("")}
+    <div class="note" style="margin:0 0 12px">🧳 華航經濟艙：每人托運 2 件 23 公斤（兩人共 4 件）、手提 1 件 7 公斤。去程 CI63 網路報到 12/19 23:35 開放、免費選標準座位；回程 CI68 1/1 10:30（布拉格時間）開放，座位 48J／48K 已預選。</div>
     <div class="card"><h3>📅 加入 iPhone 行事曆</h3>
       <div style="font-size:14px">一次加入 ${TRIP.events.length} 個重要時間（航班、火車、熊布朗宮入場、晚餐、買票），每個都設好提醒，<b>沒網路也會響</b>。</div>
       <div class="row"><a class="btn" href="trip.ics">📅 加入行事曆</a></div>
@@ -903,6 +910,13 @@ function render(){
   }
 }
 render();
+// 舊的 Netlify 網址：提示已搬到新網址（新網址不顯示）
+if(/netlify\.app$/.test(location.hostname)){
+  const b=document.createElement("div");
+  b.style.cssText="position:sticky;top:0;z-index:30;background:#c0562b;color:#fff;padding:12px 16px;font-size:15px;text-align:center";
+  b.innerHTML='📣 網站搬家了，請改用新網址：<a style="color:#fff;font-weight:700" href="https://leooo729.github.io/trip-2612/">leooo729.github.io/trip-2612</a>（舊網址之後不再更新）';
+  document.body.prepend(b);
+}
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
