@@ -1,6 +1,6 @@
 // 離線快取：頁面用「網路優先、斷線用快取」，其餘同站檔案用「快取優先」
-// 20261220153649 由 publish.sh 換成發佈時間，每次發佈都會換新快取
-const CACHE = "trip-20261220153649";
+// 20261220161732 由 publish.sh 換成發佈時間，每次發佈都會換新快取
+const CACHE = "trip-20261220161732";
 const FILES = ["./", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./trip.ics", "./places-vie.csv", "./places-bud.csv", "./places-prg.csv"];
 
 self.addEventListener("install", e => {
