@@ -131,9 +131,9 @@
 
 <script>
 // 加密的訂位代號：publish.sh 會用 tools/seal.mjs 換成密文，原始資料在本機 secrets.json
-const SEALED = {"v":1,"iter":600000,"salt":"jjIZLSRo8d4vhsgYExLO4w==","iv":"C+qgD+WPxCi2gzQK","ct":"OXR0z0IkpDdNSsYcwL1AMDeLNHkvVrkB9cs8uQrrer4sjpgGaRnkpkOjhknPRM29bnUUGUks86fN3FfZbtpcly6WH4OBUhjPwXygO61rHEHYA7HZkbeL3qCfDCwJy6alDl57R5BswOc="};
+const SEALED = {"v":1,"iter":600000,"salt":"5yJ8T3H0bbghtiyJN06GbA==","iv":"W+WIgwRP/AY2nDl3","ct":"ouzQEvBKS3lf1nyKouxrVzXiGuYTu1Xmh/SbezOKUd1Ni1y7YRarpi9mYXMxNlO2Z/X2KOJSIlz4CRDy/H/uDclDYo1xQqD14nAHPeEMxbWZ/wHikpnwqRzZwlHhSHi9xTXkT1IApl0="};
 // 匯率（1 單位外幣＝多少台幣）：publish.sh 用 tools/rates.mjs 在發佈時寫入
-const RATES = {"EUR":35.348965,"HUF":0.09667355218563656,"CZK":1.4429918853312418,"at":"Sat, 19 Dec 2026 00:02:31 +0000"};
+const RATES = {"EUR":35.351226,"HUF":0.0966230507484628,"CZK":1.443206899457324,"at":"Sun, 20 Dec 2026 00:02:31 +0000"};
 
 const TRIP = {
   flights: [
@@ -365,12 +365,12 @@ const TRIP = {
     {id:"pid", t:"下載 PID Lítačka"},
     {id:"print", t:"列印 ÖBB 火車票 PDF"},
     {id:"airport", t:"決定 1/3 機場交通（建議叫車 Bolt／Uber，07:00–07:30 出發）"},
-    {id:"ins2", t:"旅平險：Leo 已買（安達申根，醫療 €33,661）；確認女友是否已買（要另外買，不能加保同一張）"},
+    {id:"ins2", t:"旅平險：Leo 與女友都已買", done:true},
     {id:"inscert", t:"旅平險英文 Certificate 與申根醫療證明：存離線檔並印 1 份"},
     {id:"esim", t:"eSIM 2 張已買；12/21 出發日再掃碼綁定，抵達後連線"},
     {id:"phones", t:"兩支手機都：網站加入主畫面並解鎖密語、加入行事曆、交通 App 登入買票"},
     {id:"printcd", t:"列印 ČD 火車票（12/29 布達佩斯 → 布拉格），兩支手機也各存一份"},
-    {id:"ci63", t:"CI63 網路報到（12/19 23:35 開放）：免費選標準座位，首選 47A/B（連號靠窗）"},
+    {id:"ci63", t:"CI63 網路報到與選位已完成", done:true},
     {id:"ci68", t:"CI68 網路報到：1/1 10:30（布拉格時間）開放，座位 48J／48K 已預選"},
     {id:"taxi", t:"12/22 機場免費計程車已定案（€0）；免費取消到維也納時間 12/22 03:50", done:true},
     {id:"maronein", t:"Marone 線上入住：收到飯店寄的連結後填好"},
