@@ -131,9 +131,9 @@
 
 <script>
 // 加密的訂位代號：publish.sh 會用 tools/seal.mjs 換成密文，原始資料在本機 secrets.json
-const SEALED = {"v":1,"iter":600000,"salt":"Lpe2kttG3/i50miHjeoZKg==","iv":"LnRExnAOXtF54RaS","ct":"OSCnv3WEUeo9Jj5p7lYvNH1zXMjiuqyZe/ijRnUdCErAHuMAMtostklNLbSYrc830jbtaAV0rwwdpkrQF7Vn4ABoJR3A9Ld4yGKOCGrM6EdNZxJMPoP44ymZu1051YjV+EVqL1fQ7n4="};
+const SEALED = {"v":1,"iter":600000,"salt":"OSR8SdMXfSRpgfNuZ3hSUA==","iv":"jgr1EyLHLjRhhtAz","ct":"giQ0mcKsxNpC4pkDTIJYuo3uFE4N2agFFe/SdOINl7sbi48Zjg0HuJPjQpOp6udOrI3/iFgbIwzdKLyBNbLA8R5D409rg9/aL4W+3xTa6zXafGNqxzIiluMGulp5CUu8yB9Tqf6xzcs="};
 // 匯率（1 單位外幣＝多少台幣）：publish.sh 用 tools/rates.mjs 在發佈時寫入
-const RATES = {"EUR":35.351226,"HUF":0.0966230507484628,"CZK":1.443206899457324,"at":"Sun, 20 Dec 2026 00:02:31 +0000"};
+const RATES = {"EUR":35.337363,"HUF":0.09652969042978309,"CZK":1.44237937865627,"at":"Mon, 21 Dec 2026 00:02:31 +0000"};
 
 const TRIP = {
   flights: [
@@ -384,7 +384,7 @@ const TRIP = {
     {id:"ci68", t:"CI68 網路報到：1/1 10:30（布拉格時間）開放，座位 48J／48K 已預選"},
     {id:"taxi", t:"12/22 機場免費計程車已定案（€0）；免費取消到維也納時間 12/22 03:50", done:true},
     {id:"maronein", t:"Marone 線上入住：收到飯店寄的連結後填好"},
-    {id:"romana", t:"回覆 Airbnb 房東 Romana（英文訊息在 Notion）：抵達約 17:30、洗衣機、1/3 07:15 早退房"},
+    {id:"romana", t:"布拉格 Airbnb 房東已回覆密碼鎖、不用鑰匙；洗衣機還沒問，可傳待確認區那句英文"},
     {id:"keyret", t:"12/26 Marone check-in 時問：12/29 約 08:30 退房，鑰匙／門卡怎麼還"},
     {id:"printpack", t:"列印包：12/21 取回或重印最小組合"},
     {id:"cash", t:"現金：€220 已備；到當地銀行 ATM 領 20,000 Ft、3,000 CZK（避開 Euronet、選當地貨幣結算）"},
